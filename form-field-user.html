@@ -1,0 +1,12 @@
+<label>
+    {% include patterns/i18n id=include.label %}
+    <input 
+        class="pat-autosuggest"
+        name="email"
+        type="text"
+        data-pat-autosuggest='
+            allow-new-words: true; 
+            maximum-selection-size: 1; 
+            ajax-search-index: text; 
+            ajax-url: /dialogues/users/users.json;'/>
+</label>
