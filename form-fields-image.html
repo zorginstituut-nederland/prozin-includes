@@ -10,11 +10,16 @@
 </label>
 <label>
     Beeldtype
-    <select>
-        <option>Fotografie</option>
-        <option>Grafiek</option>
-        <option>Logo</option>
-        <option>Schermafdruk</option>
+    <select
+        name="image-type">
+        <option
+            value="photography">Fotografie</option>
+        <option
+            value="graphic">Grafiek</option>
+        <option
+            value="logo">Logo</option>
+        <option
+            value="screenshot">Schermafdruk</option>
     </select>
 </label>
 <label>
@@ -44,6 +49,13 @@
         type="text" 
         name="copyright" />
 </label>
+
+<label>
+    {% include patterns/i18n id="label_source" %}
+    <input 
+        type="text" 
+        name="source" />
+</label>
 <label>
     {% include patterns/i18n id="label_source" %}
     <input 
@@ -60,11 +72,22 @@
     <legend>{% include patterns/i18n 
         id="patterns.label_image" %}</legend>
     <input 
+        data-pat-depends="condition: image-type=photography or image-type=screenshot"
+        class="pat-depends"
         type="file"
         accept="
             image/png, 
             image/jpeg, 
-            image/svg+xml"
+            image/heic, 
+            image/gif, 
+            image/bmp"
+        {% if page.layout == 'prozin/modal' %}required{% endif %} 
+        name="" />
+    <input 
+        data-pat-depends="condition: image-type=graphic or image-type=logo"
+        class="pat-depends"
+        type="file"
+        accept="image/svg+xml"
         {% if page.layout == 'prozin/modal' %}required{% endif %} 
         name="" />
     {% if page.layout == "prozin/image-edit" %}
