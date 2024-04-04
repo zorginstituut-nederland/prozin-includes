@@ -1,9 +1,10 @@
+{%- capture this_placeholder -%}{% include patterns/i18n id=include.placeholder %}{%- endcapture -%}
 <label>
-    {% include patterns/i18n id=include.label %}
+    {%- include patterns/i18n id=include.label -%}
     <input
         class="pat-autosuggest" 
         value="{{ include.value }}"
-        placeholder="{{ include.placeholder }}"
+        placeholder="{{ this_placeholder }}"
         name="user" 
         type="text" 
         data-pat-autosuggest='
