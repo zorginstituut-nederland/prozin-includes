@@ -34,11 +34,12 @@
             </header>
         </article>
         <div 
-            class="portlet-body panel-content"> 
+            class="
+                portlet-body 
+                panel-content"> 
             {% capture this_url %}/{{ section }}{% endcapture %}
             {% capture this_label %}label_{{ section | replace: '-','_' }}{% endcapture %}
             {% include prozin/bookmarked-list.html 
-                cols="3"
                 url=this_url
                 label=this_label
                 collection=section %}        
