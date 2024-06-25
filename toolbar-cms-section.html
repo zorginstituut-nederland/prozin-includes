@@ -1,6 +1,11 @@
-<form 
+<div 
     action="{{ page.url }}#listing" 
-    class="pat-toolbar pat-bumper pat-inject pat-autosubmit pat-form"
+    class="
+        pat-toolbar 
+        pat-bumper 
+        pat-inject 
+        pat-autosubmit 
+        pat-form"
     id="{%- if page.page_type == 'folder' -%}folder-toolbar{%- else -%}cms-section-toolbar{%- endif -%}">
     <div 
         id="cms-section-toolbar-navigation-area"
@@ -149,8 +154,7 @@
                     type="submit">Verstuur</button>
             </label>
 
-            <div 
-                hidden 
+            <template  
                 id="new-menu">
                 <ul 
                     class="menu">
@@ -222,8 +226,8 @@
                         {% endif %}
                     {% endfor %}
                 </ul>
-            </div>
+            </template>
 
         </div>
     </div>
-</form>
+</div>
