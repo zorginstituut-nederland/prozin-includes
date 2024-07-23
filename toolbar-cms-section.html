@@ -47,9 +47,15 @@
     </div>
     <div 
         id="cms-section-toolbar-functions-area"
-        class="toolbar-functions-area pat-inject pat-form pat-autosubmit">
+        class="
+            toolbar-functions-area 
+            pat-inject 
+            pat-form 
+            pat-autosubmit">
         <div
-            class="toolbar-section view-options"
+            class="
+                toolbar-section 
+                view-options"
             id="cms-section-toolbar-view-options">
             {%- if page.page_type == 'folder' -%}
                 <a 
@@ -89,9 +95,20 @@
                     source: #document-content::element;
                     target: body::after;
                 "
-                class="pat-button pat-inject batch-operation"
+                class="
+                    pat-button 
+                    pat-inject 
+                    batch-operation"
                 type="submit">
                 {%- include patterns/i18n id="label_tag_imp" -%}
+            </button>
+            
+            <button 
+                class="
+                    pat-button 
+                    batch-operation"
+                type="submit">
+                {%- include patterns/i18n id="label_download_imp" -%}
             </button>
             
             {% if page.page_type == 'folder' or page.collection == 'general' %} 
