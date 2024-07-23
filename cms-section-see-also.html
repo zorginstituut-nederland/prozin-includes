@@ -61,7 +61,9 @@
         {% endif %}
     {% endunless %}
     <fieldset
-        class="group grid-editor">
+        class="
+            group 
+            grid-editor">
         <legend>{% include patterns/i18n id="label_external_links" %}</legend>
         {% if page.external_links %}
             <ul 
@@ -109,11 +111,14 @@
                 class="link-list"></ul>
         {% endif %}
         <div 
-            class="button-bar">
+            class="pat-button-bar">
             <a 
                 href="/dialogues/cms/panel-external-link#document-content" 
                 data-pat-modal="class: medium panel"
-                class="default small pat-button icon-3937-plus pat-modal">{% include patterns/i18n id="label_hyperlink" %}</a>
+                class="small pat-button icon-3937-plus pat-modal">{% include patterns/i18n id="label_hyperlink" %}</a>
         </div>
-    </fieldset>    
+    </fieldset>   
+    {% include form-field-table-picker.html
+        id="see-also-reports"
+        label="label_reports" %}
 </fieldset>
