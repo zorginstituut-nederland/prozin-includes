@@ -19,6 +19,11 @@
             {% endunless %}
         {% endfor %}
     {% endfor %}
+    {% if site.product_code == 'gip' or site.product_code == 'zor' %}
+        {% include prozin/form-field-table-picker.html
+            id="see-also-reports"
+            label="label_reports" %}
+    {% endif %}
     {% unless include.internal-links == false %}
         {% if include.allow contains 'general' %}
             <label>
@@ -118,7 +123,4 @@
                 class="small pat-button icon-3937-plus pat-modal">{% include patterns/i18n id="label_hyperlink" %}</a>
         </div>
     </fieldset>   
-    {% include prozin/form-field-table-picker.html
-        id="see-also-reports"
-        label="label_reports" %}
 </fieldset>
