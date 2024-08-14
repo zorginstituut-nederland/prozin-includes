@@ -14,12 +14,15 @@
             <div 
                 class="toolbar-section navigation"
                 id="cms-section-toolbar-navigation">
-                {%- if layout.page_type == 'landing-cms-folder' and page.parent -%}
+                {% if 
+                    layout.page_type == 'landing-cms-folder' 
+                      and 
+                    page.parent != 'Beheer' -%}
                     <h2 
                         class="toolbar-title">
                         {{ page.title }}
                     </h2>
-                {%- endif -%}
+                {% endif %}
                 {% if page.tabs or layout.tabs %}
                     <nav 
                         class="pat-tabs pat-button-cluster pat-navigation"

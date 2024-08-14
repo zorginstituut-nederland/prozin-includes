@@ -71,7 +71,9 @@
                                     or 
                                 page.title_in_breadcrumbs == false 
                                     or 
-                                layout.title_in_breadcrumbs == false %}
+                                layout.title_in_breadcrumbs == false
+                                    or
+                                layout.page_type == 'landing-cms-folder' and page.parent != 'Beheer' %}
                                 <a>{{ layout.parent }}</a>
                             {% endunless %}
                         {% endif %}
