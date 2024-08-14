@@ -74,7 +74,12 @@
                                 layout.title_in_breadcrumbs == false
                                     or
                                 layout.page_type == 'landing-cms-folder' and page.parent != 'Beheer' %}
-                                <a>{{ layout.parent }}</a>
+                                <a>
+                                    {%- if layout.parent == 'Beheer' -%}
+                                        {%- include patterns/i18n id="label_management" -%}
+                                    {%- else -%}
+                                        {{- layout.parent -}}
+                                    {%- endif -%}</a>
                             {% endunless %}
                         {% endif %}
                     {% else %}
@@ -87,32 +92,43 @@
                         <a 
                             href="{{ layout.parent_url }}"
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ layout.parent }}</a>
+                            data-pat-inject="history: record; scroll: #main">
+                            {{ layout.parent }}
+                        </a>
                     {% endif %}
-                    {%- if page.parent and page.page_type == 'folder' -%}
+                    {%- if layout.parent and layout.page_type == 'folder' -%}
                         <a 
                             href="/dialogues/cms/general" 
                             class="pat-inject"
-                            data-pat-inject="history: record; scroll: #main">{{ page.parent }}</a>
+                            data-pat-inject="history: record; scroll: #main">
+                            {%- if layout.parent == 'Beheer' -%}
+                                {%- include patterns/i18n id="label_management" -%}
+                            {%- else -%}
+                                {{- layout.parent -}}
+                            {%- endif -%}
+                        </a>
+                        </a>
                     {%- endif -%}
                 {% elsif page.parent %}
                     {% if page.parent == 'Help' %}
                         <a 
                             href="/help" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_help[site.data.config.lang] }}</a>
+                            data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_help" -%}</a>
                     {% elsif page.parent == 'Beheer' or layout.parent == 'Beheer' %}
                         <a 
                             href="/beheer" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_management[site.data.config.lang] }}</a>
+                            data-pat-inject="history: record; scroll: #main">
+                            {%- include patterns/i18n id="label_management" -%}
+                        </a>
                     {% elsif page.parent == 'Manage' or layout.parent == 'Manage' %}
                         <a 
                             href="/manage" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_management[site.data.config.lang] }}</a>
+                            data-pat-inject="history: record; scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% elsif page.title == 'Beheer' %}
-                        <a>{{ site.data.prozin.ui.label_management[site.data.config.lang] }}</a>
+                        <a>{%- include patterns/i18n id="label_management" -%}</a>
                     {% elsif page.parent == 'Fabrikanten' or layout.parent == 'Fabrikanten' %}
                         <a  
                             href="/fabrikanten" 
@@ -122,7 +138,7 @@
                         <a 
                             href="{% if page.collection == 'editorial' %}/editorial/{% endif %}/{{ page.parent | slugify }}" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ page.parent }}</a>
+                            data-pat-inject="history: record; scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% endif %}
                 {% else %}
                     {% if page.collection %}
@@ -143,6 +159,14 @@
                                     {% endif %}
                                 {% endunless %}
                             {% endfor %}
+                        {% elsif page.collection == 'development-tools' %}
+                            <a 
+                                href="/manage" 
+                                class="pat-inject" 
+                                data-pat-inject="
+                                    history: record; 
+                                    scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
+                            <a>{%- include patterns/i18n id="label_development_tools" -%}</a>
                         {% else %}
                             {% unless page.scope %}
                                 {% unless layout.collection_in_breadcrumbs == false %}
@@ -175,14 +199,14 @@
                 {% if page.title == 'Concepten' %}
                     <a href="/beheer" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_management[site.data.config.lang] }}</a>
+                    data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
                     <a>{{ site.data.prozin.ui.label_drafts[site.data.config.lang] }}</a>
                 {% endif %}
 
                 {% if page.title == 'Volgen' %}
                     <a href="/beheer" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_management[site.data.config.lang] }}</a>
+                    data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
                     <a>{{ site.data.prozin.ui.label_follow[site.data.config.lang] }}</a>
                 {% endif %}
 
@@ -211,7 +235,13 @@
                 {% endif %}
 
                 {% if page.title_in_breadcrumbs == true or layout.title_in_breadcrumbs == true %}
-                    <a>{{ page.title }}</a>
+                    <a>
+                        {%- if page.title contains 'label_' -%}
+                            {%- include patterns/i18n id=page.title -%}
+                        {%- else -%}
+                            {{ page.title }}
+                        {%- endif -%}
+                    </a>
                 {% endif %}
 
                 {% if page.sector %}

@@ -1,0 +1,5 @@
+{%- if page.parent contains 'label_' -%}
+    {%- include patterns/i18n id=page.parent -%}
+{%- else -%}
+    {{ page.parent }}
+{%- endif -%}
