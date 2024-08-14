@@ -58,7 +58,6 @@
         class="
             toolbar-functions-area 
             pat-inject 
-            pat-form 
             pat-autosubmit">
         <div
             class="
@@ -185,11 +184,16 @@
                 data-pat-tooltip="position-list: tr; source: ajax" 
                 href="#new-menu">Nieuw</a>
             <label 
-                class="pat-toolbar-search-field">
+                class="
+                    pat-toolbar-search-field
+                    pat-subform
+                    pat-autosubmit
+                    pat-inject">
                 <input 
                     type="search" 
                     placeholder="Zoeken binnen sectie">
                 <button
+                    formaction="{{ page.url }}#listing"
                     class="assistive"
                     type="submit">Verstuur</button>
             </label>

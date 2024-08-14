@@ -1,0 +1,29 @@
+{% for item in page.links %}
+        {% if item.group %}
+            {% assign this_group = item.group %}
+        {% endif %}
+        {% for item in item.items %}
+            <li>
+                <a 
+                    href="{{ item.url }}" 
+                    class="{% unless item.type == 'link-external' %}pat-inject{% else %}type-link-external{% endunless %}" 
+                    {% unless item.type == 'link-external' %}data-pat-inject="history: record; scroll: #main"
+                        {% if item.summary %}title="{{ item.summary }}"{% endif %}
+                    {% endunless %} 
+                    >
+                    <h4 
+                        class="link-title">
+                        {{ item.title }}
+                    </h4>
+                    <p 
+                        class="link-byline">
+                        {% if item.summary %}
+                            {{ item.summary }}
+                        {% else %}
+                            {{ item.byline }}
+                        {% endif %}
+                    </p>
+                </a>
+            </li>  
+        {% endfor %}
+    {% endfor %}
