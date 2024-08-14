@@ -10,38 +10,46 @@
     <div 
         id="cms-section-toolbar-navigation-area"
         class="toolbar-navigation-area">
-        {% if page.tabs or layout.tabs %} 
+        {% if page.tabs or layout.tabs or page.page_type == 'folder' %} 
             <div 
                 class="toolbar-section navigation"
                 id="cms-section-toolbar-navigation">
-                <nav 
-                    class="pat-tabs pat-button-cluster pat-navigation"
-                    id="homescreen-sections-public-data">
-                    {% for item in page.tabs %}
-                        <a 
-                            href="{{ item.url }}"
-                            data-pat-inject="
-                                history: record; 
-                                source: #listing; 
-                                target: #listing 
-                                    && 
-                                source: #cms-section-toolbar-functions-area::element; 
-                                target: #cms-section-toolbar-functions-area::element"
-                            class="{% if page.title contains 'zorgaanbieders' %}current{% endif %} pat-inject {% if page.title == 'Medisch-specialistische revalidatie' %}current{% endif %}">{{ item.title }}</a>
-                    {% endfor %}
-                    {% for item in layout.tabs %}
-                        <a 
-                            href="{{ item.url }}"
-                            data-pat-inject="
-                                history: record; 
-                                source: #listing; 
-                                target: #listing 
-                                    && 
-                                source: #cms-section-toolbar-functions-area::element; 
-                                target: #cms-section-toolbar-functions-area::element"
-                            class="{% if page.title contains 'zorgaanbieders' %}current{% endif %} pat-inject {% if page.title == 'Medisch-specialistische revalidatie' %}current{% endif %}">{{ item.title }}</a>
-                    {% endfor %}
-                </nav>
+                {%- if page.page_type == 'folder' -%}
+                    <h2 
+                        class="toolbar-title">
+                        {{ page.title }}
+                    </h2>
+                {%- endif -%}
+                {% if page.tabs or layout.tabs %}
+                    <nav 
+                        class="pat-tabs pat-button-cluster pat-navigation"
+                        id="homescreen-sections-public-data">
+                        {% for item in page.tabs %}
+                            <a 
+                                href="{{ item.url }}"
+                                data-pat-inject="
+                                    history: record; 
+                                    source: #listing; 
+                                    target: #listing 
+                                        && 
+                                    source: #cms-section-toolbar-functions-area::element; 
+                                    target: #cms-section-toolbar-functions-area::element"
+                                class="{% if page.title contains 'zorgaanbieders' %}current{% endif %} pat-inject {% if page.title == 'Medisch-specialistische revalidatie' %}current{% endif %}">{{ item.title }}</a>
+                        {% endfor %}
+                        {% for item in layout.tabs %}
+                            <a 
+                                href="{{ item.url }}"
+                                data-pat-inject="
+                                    history: record; 
+                                    source: #listing; 
+                                    target: #listing 
+                                        && 
+                                    source: #cms-section-toolbar-functions-area::element; 
+                                    target: #cms-section-toolbar-functions-area::element"
+                                class="{% if page.title contains 'zorgaanbieders' %}current{% endif %} pat-inject {% if page.title == 'Medisch-specialistische revalidatie' %}current{% endif %}">{{ item.title }}</a>
+                        {% endfor %}
+                    </nav>
+                {% endif %}
             </div>
         {% endif %}
     </div>
@@ -64,10 +72,10 @@
                     title="{{ page.collection | | capitalize | replace: '-', ' ' }}"
                     class="icon level-up pat-inject">Back</a>
                 {%- include prozin/filter-menu.html -%}
-                <h2 
+                <!-- <h2 
                     class="toolbar-title">
                     {{ page.title }}
-                </h2>
+                </h2> -->
             {%- else -%}
                 {%- include prozin/filter-menu.html -%}
             {%- endif -%}
