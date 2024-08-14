@@ -10,11 +10,11 @@
     <div 
         id="cms-section-toolbar-navigation-area"
         class="toolbar-navigation-area">
-        {% if page.tabs or layout.tabs or page.page_type == 'folder' %} 
+        {% if page.tabs or layout.tabs or layout.page_type == 'landing-cms-folder' %} 
             <div 
                 class="toolbar-section navigation"
                 id="cms-section-toolbar-navigation">
-                {%- if page.page_type == 'folder' -%}
+                {%- if layout.page_type == 'landing-cms-folder' and page.parent -%}
                     <h2 
                         class="toolbar-title">
                         {{ page.title }}
