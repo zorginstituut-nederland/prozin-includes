@@ -10,23 +10,24 @@
                 type="text" 
                 required
                 name=""
-                placeholder="Enter or select an organisation name"
+                placeholder="Enter or select an organisation nam"
                 data-pat-autosuggest="allow-new-words: true; max-selection-size: 1; ajax-search-index: text; words: {% for item in organisations %}{{ item.name }}{% unless forloop.last %},{% endunless %}{% endfor %};"/> -->
             <input
                 type="text" 
                 class="pat-autofocus"
-                required\
-                value="{{ page.organisation_name }}"
+                required
+                value="{{ page.name }}"
                 name="" />
         {% else %}
             <input
                 type="text" 
                 disabled
-                required\
-                value="{{ page.organisation_name }}"
+                required
+                value="{{ page.name }}"
                 name="" />
         {% endif %}
     </label>
+
     <label>
         {% include patterns/i18n id="label_type" %}
         <select
@@ -42,7 +43,11 @@
                         {% include patterns/i18n id=item.i18n-singular %}
                     </option> 
                 {%- endcomment -%}
-                <option>
+                <option
+                    {% if page.type == item.name %}
+                        selected
+                    {% endif %}
+                    value="{{ item.i18n-singular | remove: 'label_' | slugify }}">
                     {% include patterns/i18n id=item.i18n-singular %}
                 </option>
             {% endfor %}
@@ -110,8 +115,12 @@
     </label>
     {% if page.agb %}
         <fieldset
-            class="group pat-depends"
-            data-pat-depends="condition: organisation_type=zorgaanbieder; transition: slide">
+            class="
+                group 
+                pat-depends"
+            data-pat-depends="
+                condition: organisation_type=healthcare-provider; 
+                transition: slide">
             <legend>AGB-code(s)</legend>
             <div 
                 class="field-list">
