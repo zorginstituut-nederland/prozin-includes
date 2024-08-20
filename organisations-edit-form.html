@@ -258,7 +258,7 @@
                 {{ item.name }}
             </h3>
             <label>
-                Contactpersoon
+                {% include patterns/i18n id="label_contact_person" %}
                 <select>
                     <option>
                         {{ site.data.prozin.ui.label_contact_person_not_selected[site.data.config.lang] }}
