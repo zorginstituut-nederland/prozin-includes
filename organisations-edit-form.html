@@ -203,9 +203,11 @@
     </label>
 </fieldset>
 <div 
-    class="pat-well">
+    class="
+        pat-well
+        pat-collapsible">
     <h2 
-        class="well-title">
+        class="well-header">
         {%- include patterns/i18n id="label_locations" -%}
     </h2>
     <fieldset 
@@ -236,9 +238,10 @@
     </fieldset>
 </div>
 <div 
-    class="pat-well">
+    class="
+        pat-well">
     <h2 
-        class="well-title">
+        class="well-header">
         {%- include patterns/i18n id="label_management" -%}
     </h2>
     {% for item in site.data.prozin.products %}
