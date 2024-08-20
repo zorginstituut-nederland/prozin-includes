@@ -35,7 +35,8 @@
             {% unless page.organisation_type == 'Beheerorganisatie' %}
             disabled
             {% endunless %}>
-            <option>{% include patterns/i18n id="label_unknown" %}</option>
+            <option
+                value="unknown">{% include patterns/i18n id="label_unknown" %}</option>
             {% for item in site.data.prozin.organisation-types %}
                 {%- comment -%}
                     <option
@@ -283,4 +284,14 @@
             </label> -->
         </fieldset>
     {% endfor %}
+    <p
+        class="
+            pat-depends 
+            pat-message
+            notice"
+         data-pat-depends="
+            condition: organisation_type=unknown;
+            transition: slide;">
+        Selecteer een organisatietype.
+    </p>
 </div>
