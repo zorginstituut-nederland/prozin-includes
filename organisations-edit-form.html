@@ -16,14 +16,14 @@
                 type="text" 
                 class="pat-autofocus"
                 required
-                value="{{ page.name }}"
+                value="{{ layout.name }}"
                 name="" />
         {% else %}
             <input
                 type="text" 
                 disabled
                 required
-                value="{{ page.name }}"
+                value="{{ layout.name }}"
                 name="" />
         {% endif %}
     </label>
@@ -47,7 +47,7 @@
                     {% if page.type == item.name %}
                         selected
                     {% endif %}
-                    value="{{ item.i18n-singular | remove: 'label_' | slugify }}">
+                    value="{{ item.name | slugify }}">
                     {% include patterns/i18n id=item.i18n-singular %}
                 </option>
             {% endfor %}
@@ -119,7 +119,7 @@
                 group 
                 pat-depends"
             data-pat-depends="
-                condition: organisation_type=healthcare-provider; 
+                condition: organisation_type=zorgverlener; 
                 transition: slide">
             <legend>AGB-code(s)</legend>
             <div 
@@ -202,56 +202,83 @@
         </select>
     </label>
 </fieldset>
-<fieldset 
-    id="locations" 
-    class="">
-    <div 
-        class="locations pat-clone horizontal"
-        data-pat-clone="template: #location-template; trigger-element: #clone-location; remove-confirmation: Weet u zeker dat u deze vestiging wilt verwijderen?">
-        {% for item in page.locations %}
-            {% include prozin/organisation-location.html
-                counter="1" %}
-        {% endfor %}  
-        <template 
-            id="location-template">
-            {% include prozin/organisation-location.html
-                counter="#{1}" %}
-        </template>
-    </div>
-    <div
-        class="button-bar group cloning">
-        <button
-            class="add-clone pat-button icon-3937-plus"
-            id="clone-location"
-            title="Voeg een vestiging toe"
-            type="button">Vestiging</button>
-    </div>
-</fieldset>
-<fieldset 
-    class="horizontal">
-    <label>
-        Contactpersoon
-        <select>
-            <option>
-                {{ site.data.prozin.ui.label_contact_person_not_selected[site.data.config.lang] }}
-            </option>
-            {% for item in site.data.personae %}
-                {% assign this_persona = item[1] %}
-                <option>
-                    {{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;
-                </option>
-            {% endfor %}
-        </select>
-    </label>
-    {% include prozin/field-administrator.html %}
-    </label>
-    <!-- <label>
-        Active users
-        <input 
-            class="pat-autosuggest users"
-            data-pat-autosuggest="words: {% for item in site.data.personae %}{% assign this_persona = item[1] %}{{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;{% if forloop.last %}{% else %},{% endif %}{% endfor %}; allow-new-words: false"
-            type="text" 
-            placeholder="Selecteer gebruikers" 
-            name="users">
-    </label> -->
-</fieldset>
+<div 
+    class="pat-well">
+    <h2 
+        class="well-title">
+        {%- include patterns/i18n id="label_locations" -%}
+    </h2>
+    <fieldset 
+        id="locations">
+        <div 
+            class="locations pat-clone horizontal"
+            data-pat-clone="template: #location-template; trigger-element: #clone-location; remove-confirmation: Weet u zeker dat u deze vestiging wilt verwijderen?">
+            {% for item in page.locations %}
+                {% include prozin/organisation-location.html
+                    counter="1" %}
+            {% endfor %}  
+            <template 
+                id="location-template">
+                {% include prozin/organisation-location.html
+                    counter="#{1}" %}
+            </template>
+        </div>
+        <div
+            class="
+                pat-button-bar 
+                cloning">
+            <button
+                class="add-clone pat-button icon-3937-plus"
+                id="clone-location"
+                title="Voeg een vestiging toe"
+                type="button">Vestiging</button>
+        </div>
+    </fieldset>
+</div>
+<div 
+    class="pat-well">
+    <h2 
+        class="well-title">
+        {%- include patterns/i18n id="label_management" -%}
+    </h2>
+    {% for item in site.data.prozin.products %}
+        <fieldset 
+            data-pat-depends="
+                condition:  {% for sub in item.organisation_types %}organisation_type={{ sub.name | slugify }}{% unless forloop.last %} or {% endunless %}{% endfor %};
+                transition: slide;
+                "
+            class="
+                horizontal
+                pat-depends">
+            <h3 
+                class="form-section-header">
+                {{ item.name }}
+            </h3>
+            <label>
+                Contactpersoon
+                <select>
+                    <option>
+                        {{ site.data.prozin.ui.label_contact_person_not_selected[site.data.config.lang] }}
+                    </option>
+                    {% for item in site.data.personae %}
+                        {% assign this_persona = item[1] %}
+                        <option>
+                            {{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+            {% include prozin/field-administrator.html %}
+            </label>
+            <!-- <label>
+                Active users
+                <input 
+                    class="pat-autosuggest users"
+                    data-pat-autosuggest="words: {% for item in site.data.personae %}{% assign this_persona = item[1] %}{{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;{% if forloop.last %}{% else %},{% endif %}{% endfor %}; allow-new-words: false"
+                    type="text" 
+                    placeholder="Selecteer gebruikers" 
+                    name="users">
+            </label> -->
+        </fieldset>
+    {% endfor %}
+</div>
