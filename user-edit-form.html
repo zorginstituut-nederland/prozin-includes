@@ -1,14 +1,33 @@
 <fieldset
-    data-pat-inject="
-        source: #user-edit-first-name;
-        target: #user-edit-first-name;
-          &&
-        source: #user-edit-last-name;
-        target: #user-edit-last-name;
-          &&
-        source: #user-edit-organisation;
-        target: #user-edit-organisation;"
-    class="pat-subform pat-inject form-panel horizontal">
+    {% if include.context == 'product' %}
+        data-pat-inject="
+            source: #user-edit-first-name;
+            target: #user-edit-first-name;
+            &&
+            source: #user-edit-last-name;
+            target: #user-edit-last-name;
+            "
+    {% else %}
+        data-pat-inject="
+            source: #user-edit-first-name;
+            target: #user-edit-first-name;
+            &&
+            source: #user-edit-last-name;
+            target: #user-edit-last-name;
+            &&
+            source: #user-edit-organisations;
+            target: #user-edit-organisations;
+            && 
+            source: .pat-modal .panel-footer;
+            target: .pat-modal .panel-footer;
+            "
+    {% endif %}
+    class="
+        pat-subform 
+        pat-inject 
+        form-panel 
+        horizontal
+        ">
     {% if include.role == 'Owner' %}
         <label
             class="pat-autosubmit"> 
@@ -31,8 +50,7 @@
         </label>
     {% endif %}
     <label
-        id="user-edit-first-name">
-        Voornaam
+        id="user-edit-first-name">{%- include patterns/i18n id="label_first_name" -%}
         <input 
             {% if include.existing %}
                 disabled
@@ -45,7 +63,7 @@
     </label>
     <label
         id="user-edit-last-name">
-        Achternaam
+        {%- include patterns/i18n id="label_last_name" -%}
         <input 
             {% if include.existing %}
                 disabled
@@ -65,10 +83,17 @@
         </label>
     {% endunless %}
     {% if include.context == 'app' %}
-        <label>
-            {% include patterns/i18n id="label_organisation" %}   
+        <label
+            id="user-edit-organisations">
+            {% include patterns/i18n id="label_organisations" %}   
             <input 
-                class="pat-autosuggest organisations"
+                {% if include.existing %}
+                    disabled
+                    value="Zorginstituut Nederland"
+                {% endif %}
+                class="
+                    pat-autosuggest 
+                    organisations"
                 data-pat-autosuggest='
                     allow-new-words: true; 
                     ajax-search-index: text; 
@@ -76,8 +101,6 @@
                 type="text" 
                 name="administrators" />
         </label>
-    {% endif %}
-    {% if include.context == "app" %}
         {%- comment -%}
             <h3
                 class="form-section-header">{%- include patterns/i18n id="label_permission_levels_employee_zinl" -%}</h3>
@@ -96,7 +119,9 @@
         {%- endcomment -%}
     {% else %}
         <fieldset
-            class="pat-checklist radio">  
+            class="
+                pat-checklist 
+                radio">  
             <legend>{% include patterns/i18n id="label_permisisons_within_this_application" %}</legend>
             {%- for item in site.data.prozin.permission-profiles -%}
                 {%- if item.dashboard == true -%}
