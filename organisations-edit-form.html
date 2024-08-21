@@ -1,208 +1,219 @@
-<fieldset 
-    class="horizontal pat-inject pat-subform"
-    data-pat-inject="">
-    {% assign organisations = site.data.organisations | sort: 'name' %}
-    <label>
-        Name
-        {% if page.organisation_type == 'Beheerorganisatie' %}
-            <!-- <input
-                class="pat-autosuggest" 
-                type="text" 
-                required
-                name=""
-                placeholder="Enter or select an organisation nam"
-                data-pat-autosuggest="allow-new-words: true; max-selection-size: 1; ajax-search-index: text; words: {% for item in organisations %}{{ item.name }}{% unless forloop.last %},{% endunless %}{% endfor %};"/> -->
-            <input
-                type="text" 
-                class="pat-autofocus"
-                required
-                value="{{ layout.name }}"
-                name="" />
-        {% else %}
-            <input
-                type="text" 
-                disabled
-                required
-                value="{{ layout.name }}"
-                name="" />
-        {% endif %}
-    </label>
+<div 
+    class="
+        pat-well">
+    <h2 
+        class="well-header">
+        {%- include patterns/i18n id="label_general" -%}
+    </h2>
+    <fieldset 
+        class="
+            horizontal 
+            pat-inject 
+            pat-subform"
+        data-pat-inject="">
+        {% assign organisations = site.data.organisations | sort: 'name' %}
+        <label>
+            Name
+            {% if page.organisation_type == 'Beheerorganisatie' %}
+                <!-- <input
+                    class="pat-autosuggest" 
+                    type="text" 
+                    required
+                    name=""
+                    placeholder="Enter or select an organisation nam"
+                    data-pat-autosuggest="allow-new-words: true; max-selection-size: 1; ajax-search-index: text; words: {% for item in organisations %}{{ item.name }}{% unless forloop.last %},{% endunless %}{% endfor %};"/> -->
+                <input
+                    type="text" 
+                    class="pat-autofocus"
+                    required
+                    value="{{ layout.name }}"
+                    name="" />
+            {% else %}
+                <input
+                    type="text" 
+                    disabled
+                    required
+                    value="{{ layout.name }}"
+                    name="" />
+            {% endif %}
+        </label>
 
-    <label>
-        {% include patterns/i18n id="label_type" %}
-        <select
-            name="organisation_type"
-            {% unless page.organisation_type == 'Beheerorganisatie' %}
-            disabled
-            {% endunless %}>
-            <option
-                value="unknown">{% include patterns/i18n id="label_unknown" %}</option>
-            {% for item in site.data.prozin.organisation-types %}
-                {%- comment -%}
-                    <option
-                        {% unless site.organisation_types contains item.name %}disabled{% endunless %}>
-                        {% include patterns/i18n id=item.i18n-singular %}
-                    </option> 
-                {%- endcomment -%}
+        <label>
+            {% include patterns/i18n id="label_type" %}
+            <select
+                name="organisation_type"
+                {% unless page.organisation_type == 'Beheerorganisatie' %}
+                disabled
+                {% endunless %}>
                 <option
-                    {% if page.type == item.name %}
-                        selected
-                    {% endif %}
-                    value="{{ item.name | slugify }}">
-                    {% include patterns/i18n id=item.i18n-singular %}
-                </option>
-            {% endfor %}
-        </select>
-    </label>
-    <div 
-        class="group">
-        <legend>Address</legend>
-        <div 
-            class="field-cluster layout-address-line-nl"> 
-            <label
-                class="street">
-                Straatnaam
-                <input 
-                    type="text" 
-                    name="street"
-                    placeholder="Straatnaam">
-            </label>
-            <label
-                class="house-number">
-                Huisnummer
-                <input 
-                    placeholder="Nummer" 
-                    type="number" 
-                    name="house-number">
-            </label>
-            <label
-                class="house-number-suffix">
-                Toevoeging
-                <input 
-                    placeholder="Toev." 
-                    type="text" 
-                    name="suffix">
-            </label>
-        </div>
-    </div>
-    <div 
-        class="group">
-        <div 
-            class="field-cluster layout-postal-code-place-line-nl"> 
-            <label>
-                Postcode
-                <input 
-                    class="postal-code" 
-                    type="text" 
-                    maxlength="7"
-                    placeholder="Postcode">
-            </label>
-            <label>
-                Plaats
-                <input 
-                    class="place" 
-                    type="text"
-                    placeholder="Plaats">
-            </label>
-        </div>
-    </div>
-    <label
-        class="pat-depends"
-        data-pat-depends="condition: organisation_type=zorgaanbieder or organisation_type=gegevens-makelaar or organisation_type=fabrikant or organisation_type=zbo or organisation_type=zorgverzekeraar; transition: slide">
-        KvK
-        <input 
-            type="number" 
-            maxlength="8">
-    </label>
-    {% if page.agb %}
-        <fieldset
-            class="
-                group 
-                pat-depends"
-            data-pat-depends="
-                condition: organisation_type=zorgverlener; 
-                transition: slide">
-            <legend>AGB-code(s)</legend>
-            <div 
-                class="field-list">
-                {% for agb in page.agb %}
-                    <label>
-                        AGB
-                        <input 
-                            disabled 
-                            value="{{ agb.code }}"
-                            type="number" 
-                            name="">    
-                    </label>   
-                {% endfor %}
-            </div>
-        </fieldset>
-    {% endif %}
-    <label>
-        Website
-        <input 
-            class="website" 
-            type="url">
-    </label>
-    <fieldset
-        id="logo-upload" 
-        class="group image-upload">
-        <legend>{% include patterns/i18n id="label_logo" %}</legend>
-        {% if page.logo %}
-            <img
-                alt="Logo" 
-                src="{{ page.logo }}" />
-            <a
-                href="{{ page.url }}-no-logo#logo-upload"
-                class="small default pat-button pat-inject"
-                type="button">{% include patterns/i18n id="label_remove_image_imp" %}</a>
-        {% else %}
-            <input 
-                type="file" 
-                name="logo">
-        {% endif %}
-        {% include patterns/form-help.html
-            content="message_help_logo_upload" %}
-    </fieldset>
-    {% if page.organisation_type == 'Beheerorganisatie' %}
-        <!-- <label
-            class="pat-depends"
-            data-pat-depends="condition: organisation_type=consulent; transition: slide">
-            Voor fabrikant
-            <select>
-                <option>
-                    Geen fabrikant geselecteerd
-                </option> 
-                {% for item in site.data.organisations %}
-                    {% if item.type == 'Fabrikant' %}
-                        <option>{{ item.name }}</option>
-                    {% endif %}
+                    value="unknown">{% include patterns/i18n id="label_unknown" %}</option>
+                {% for item in site.data.prozin.organisation-types %}
+                    {%- comment -%}
+                        <option
+                            {% unless site.organisation_types contains item.name %}disabled{% endunless %}>
+                            {% include patterns/i18n id=item.i18n-singular %}
+                        </option> 
+                    {%- endcomment -%}
+                    <option
+                        {% if page.type == item.name %}
+                            selected
+                        {% endif %}
+                        value="{{ item.name | slugify }}">
+                        {% include patterns/i18n id=item.i18n-singular %}
+                    </option>
                 {% endfor %}
             </select>
-        </label> -->
-    {% endif %}
-    <label
-        class="pat-depends"
-        data-pat-depends="condition: organisation_type=fabrikant; transition: slide">
-        Default consulent
-        <select>
-            <option>
-                Geen default consulent geselecteerd
-            </option>
-            <option>
-                Zelfde als fabrikant
-            </option>                
-            <optgroup
-                label="Consulenten"> 
-                {% for item in site.data.organisations %}
-                    {% if item.type == 'Consulent' %}
-                        <option>{{ item.name }}</option>
-                    {% endif %}
-                {% endfor %}
-            </optgroup>
-        </select>
-    </label>
-</fieldset>
+        </label>
+        <div 
+            class="group">
+            <legend>Address</legend>
+            <div 
+                class="field-cluster layout-address-line-nl"> 
+                <label
+                    class="street">
+                    Straatnaam
+                    <input 
+                        type="text" 
+                        name="street"
+                        placeholder="Straatnaam">
+                </label>
+                <label
+                    class="house-number">
+                    Huisnummer
+                    <input 
+                        placeholder="Nummer" 
+                        type="number" 
+                        name="house-number">
+                </label>
+                <label
+                    class="house-number-suffix">
+                    Toevoeging
+                    <input 
+                        placeholder="Toev." 
+                        type="text" 
+                        name="suffix">
+                </label>
+            </div>
+        </div>
+        <div 
+            class="group">
+            <div 
+                class="field-cluster layout-postal-code-place-line-nl"> 
+                <label>
+                    Postcode
+                    <input 
+                        class="postal-code" 
+                        type="text" 
+                        maxlength="7"
+                        placeholder="Postcode">
+                </label>
+                <label>
+                    Plaats
+                    <input 
+                        class="place" 
+                        type="text"
+                        placeholder="Plaats">
+                </label>
+            </div>
+        </div>
+        <label
+            class="pat-depends"
+            data-pat-depends="condition: organisation_type=zorgaanbieder or organisation_type=gegevens-makelaar or organisation_type=fabrikant or organisation_type=zbo or organisation_type=zorgverzekeraar; transition: slide">
+            KvK
+            <input 
+                type="number" 
+                maxlength="8">
+        </label>
+        {% if page.agb %}
+            <fieldset
+                class="
+                    group 
+                    pat-depends"
+                data-pat-depends="
+                    condition: organisation_type=zorgverlener; 
+                    transition: slide">
+                <legend>AGB-code(s)</legend>
+                <div 
+                    class="field-list">
+                    {% for agb in page.agb %}
+                        <label>
+                            AGB
+                            <input 
+                                disabled 
+                                value="{{ agb.code }}"
+                                type="number" 
+                                name="">    
+                        </label>   
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endif %}
+        <label>
+            Website
+            <input 
+                class="website" 
+                type="url">
+        </label>
+        <fieldset
+            id="logo-upload" 
+            class="group image-upload">
+            <legend>{% include patterns/i18n id="label_logo" %}</legend>
+            {% if page.logo %}
+                <img
+                    alt="Logo" 
+                    src="{{ page.logo }}" />
+                <a
+                    href="{{ page.url }}-no-logo#logo-upload"
+                    class="small default pat-button pat-inject"
+                    type="button">{% include patterns/i18n id="label_remove_image_imp" %}</a>
+            {% else %}
+                <input 
+                    type="file" 
+                    name="logo">
+            {% endif %}
+            {% include patterns/form-help.html
+                content="message_help_logo_upload" %}
+        </fieldset>
+        {% if page.organisation_type == 'Beheerorganisatie' %}
+            <!-- <label
+                class="pat-depends"
+                data-pat-depends="condition: organisation_type=consulent; transition: slide">
+                Voor fabrikant
+                <select>
+                    <option>
+                        Geen fabrikant geselecteerd
+                    </option> 
+                    {% for item in site.data.organisations %}
+                        {% if item.type == 'Fabrikant' %}
+                            <option>{{ item.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </label> -->
+        {% endif %}
+        <label
+            class="pat-depends"
+            data-pat-depends="condition: organisation_type=fabrikant; transition: slide">
+            Default consulent
+            <select>
+                <option>
+                    Geen default consulent geselecteerd
+                </option>
+                <option>
+                    Zelfde als fabrikant
+                </option>                
+                <optgroup
+                    label="Consulenten"> 
+                    {% for item in site.data.organisations %}
+                        {% if item.type == 'Consulent' %}
+                            <option>{{ item.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </optgroup>
+            </select>
+        </label>
+    </fieldset>
+</div>
 <div 
     class="
         pat-well">
@@ -233,65 +244,67 @@
                 class="add-clone pat-button icon-3937-plus"
                 id="clone-location"
                 title="Voeg een vestiging toe"
-                type="button">Vestiging</button>
+                type="button">{%- include patterns/i18n id="label_location" -%}</button>
         </div>
     </fieldset>
 </div>
-<div 
-    class="
-        pat-well">
-    <h2 
-        class="well-header">
-        {%- include patterns/i18n id="label_management" -%}
-    </h2>
-    {% for item in site.data.prozin.products %}
-        <fieldset 
-            data-pat-depends="
-                condition:  {% for sub in item.organisation_types %}organisation_type={{ sub.name | slugify }}{% unless forloop.last %} or {% endunless %}{% endfor %};
-                transition: slide;
-                "
-            class="
-                horizontal
-                pat-depends">
-            <h3 
-                class="form-section-header">
-                {{ item.name }}
-            </h3>
-            <label>
-                {% include patterns/i18n id="label_contact_person" %}
-                <select>
-                    <option>
-                        {{ site.data.prozin.ui.label_contact_person_not_selected[site.data.config.lang] }}
-                    </option>
-                    {% for item in site.data.personae %}
-                        {% assign this_persona = item[1] %}
-                        <option>
-                            {{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;
-                        </option>
-                    {% endfor %}
-                </select>
-            </label>
-            {% include prozin/field-administrator.html %}
-            </label>
-            <!-- <label>
-                Active users
-                <input 
-                    class="pat-autosuggest users"
-                    data-pat-autosuggest="words: {% for item in site.data.personae %}{% assign this_persona = item[1] %}{{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;{% if forloop.last %}{% else %},{% endif %}{% endfor %}; allow-new-words: false"
-                    type="text" 
-                    placeholder="Selecteer gebruikers" 
-                    name="users">
-            </label> -->
-        </fieldset>
-    {% endfor %}
-    <p
+{% unless include.context == 'product' %}
+    <div 
         class="
-            pat-depends 
-            pat-message
-            notice"
-         data-pat-depends="
-            condition: organisation_type=unknown;
-            transition: slide;">
-        Selecteer een organisatietype.
-    </p>
-</div>
+            pat-well">
+        <h2 
+            class="well-header">
+            {%- include patterns/i18n id="label_management" -%}
+        </h2>
+        {% for item in site.data.prozin.products %}
+            <fieldset 
+                data-pat-depends="
+                    condition:  {% for sub in item.organisation_types %}organisation_type={{ sub.name | slugify }}{% unless forloop.last %} or {% endunless %}{% endfor %};
+                    transition: slide;
+                    "
+                class="
+                    horizontal
+                    pat-depends">
+                <h3 
+                    class="form-section-header">
+                    {{ item.name }}
+                </h3>
+                <label>
+                    {% include patterns/i18n id="label_contact_person" %}
+                    <select>
+                        <option>
+                            {{ site.data.prozin.ui.label_contact_person_not_selected[site.data.config.lang] }}
+                        </option>
+                        {% for item in site.data.personae %}
+                            {% assign this_persona = item[1] %}
+                            <option>
+                                {{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+                {% include prozin/field-administrator.html %}
+                </label>
+                <!-- <label>
+                    Active users
+                    <input 
+                        class="pat-autosuggest users"
+                        data-pat-autosuggest="words: {% for item in site.data.personae %}{% assign this_persona = item[1] %}{{ this_persona.first_name }} {{ this_persona.last_name }} &lt;{{ this_persona.email }}&gt;{% if forloop.last %}{% else %},{% endif %}{% endfor %}; allow-new-words: false"
+                        type="text" 
+                        placeholder="Selecteer gebruikers" 
+                        name="users">
+                </label> -->
+            </fieldset>
+        {% endfor %}
+        <p
+            class="
+                pat-depends 
+                pat-message
+                notice"
+            data-pat-depends="
+                condition: organisation_type=unknown;
+                transition: slide;">
+            {%- include patterns/i18n id="label_select_organisation_type_imp" -%}
+        </p>
+    </div>
+{% endunless %}
