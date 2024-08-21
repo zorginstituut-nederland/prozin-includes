@@ -33,9 +33,11 @@
             class="pat-autosubmit"> 
             E-mail
             <input 
-                class="pat-autosuggest"
+                class="
+                    pat-autofocus
+                    pat-autosuggest
+                    "
                 required
-                autofocus 
                 name="email"
                 type="text"
                 data-pat-autosuggest='
@@ -57,7 +59,9 @@
                 value="Daniël E."
             {% endif %}
             required 
-            {% if include.role == 'Owner' %}class="pat-autofocus"{% endif %}
+            {% if include.role == 'Administrator' and include.context == 'product' %}
+                class="pat-autofocus"
+            {% endif %}
             type="text" 
             name="first_name">
     </label>
