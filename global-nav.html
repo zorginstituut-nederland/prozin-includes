@@ -33,7 +33,9 @@
                         data-pat-switch="
                             #app-space active-app-* active-app-none 
                               && 
-                            #app-space state-* state-paused">Close</button>
+                            #app-space state-* state-paused
+                              &&
+                            #apps-trigger current current">Close</button>
                 </span>
             {% else %}
                 {% unless page.layout == "prozin/landing-apps" %}
