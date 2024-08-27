@@ -12,28 +12,6 @@
 	name="msapplication-TileColor" 
 	content="#777c00">
 
-{% if layout.app_name == "Image bank" %}
-	<meta 
-		name="theme-color" 
-		content="#a90061" />
-{% elsif layout.app_name == "Organisations" %}
-	<meta 
-		name="theme-color" 
-		content="#42145f" />
-{% elsif layout.app_name == "User management" %}
-	<meta 
-		name="theme-color" 
-		content="#84710a" />
-{% elsif layout.app_name == "Settings" %}
-	<meta 
-		name="theme-color" 
-		content="#444444" />
-{% else %}
-	<meta 
-		name="theme-color" 
-		content="#39870c">
-{% endif %}
-
 {% if page.image %}
 	<meta 
 		content="{{ page.image }}" 
