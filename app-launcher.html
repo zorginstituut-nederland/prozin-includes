@@ -6,12 +6,14 @@
             <a
                 href="{{ item.url }}"
                 data-pat-switch="
-                    #app-space active-app-* active-app-{{ item.name | slugify }} 
-                        && 
+                    .app-frame state-* state-inactive
+                      &&
+                    #app-{{ item.name | slugify }} state-* state-active
+                      && 
                     #app-space state-* state-on"
                 data-pat-inject="
-                    source: #app-space;
-                    target: #app-space;
+                    source: #app-{{ item.name | slugify }};
+                    target: #app-{{ item.name | slugify }};
                     &&
                     source: #global-nav::element;
                     target: #global-nav::element;
