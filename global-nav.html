@@ -286,10 +286,17 @@
                     href="/dialogues/apps/"
                     class="
                         icon 
-                        pat-inject"
+                        pat-inject
+                        pat-switch"
+                    data-pat-switch="
+                        #app-space active-app-* active-app-none 
+                          && 
+                        #app-space state-* state-paused 
+                        "
                     data-pat-inject="
                         history: record; 
-                        scroll: #main"
+                        source: #content;
+                        target: #content;"
                     id="apps-trigger">{% include patterns/i18n id="label_apps" %}</a>
                 <a  
                     title="{% include patterns/i18n id='label_personal_space' %}" 
