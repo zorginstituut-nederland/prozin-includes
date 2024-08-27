@@ -21,10 +21,20 @@
                 {{ site.data.prozin.ui.message_you_are_here[site.data.config.lang] }}
             </p>
             {% if page.layout contains '/apps' or layout.app_name %}
-                <a 
+                <span 
                     class="app-label">
                     {{ layout.app_name }}
-                </a>
+                    <a                     
+                        title="{% include patterns/i18n id='label_apps' %}" 
+                        href="/dialogues/apps/"
+                        class="
+                            close-button
+                            icon 
+                            pat-inject"
+                        data-pat-inject="
+                            history: record; 
+                            scroll: #main">Close</a>
+                </span>
             {% else %}
                 {% unless page.layout == "prozin/landing-apps" %}
                     {% if page.layout contains 'homepage' %}
@@ -268,8 +278,12 @@
                 <a 
                     title="{% include patterns/i18n id='label_apps' %}" 
                     href="/dialogues/apps/"
-                    class="icon pat-inject"
-                    data-pat-inject="history: record; scroll: #main"
+                    class="
+                        icon 
+                        pat-inject"
+                    data-pat-inject="
+                        history: record; 
+                        scroll: #main"
                     id="apps-trigger">{% include patterns/i18n id="label_apps" %}</a>
                 <a  
                     title="{% include patterns/i18n id='label_personal_space' %}" 
