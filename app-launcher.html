@@ -1,0 +1,28 @@
+<div 
+    class="page-module type-apps">
+    <nav 
+        class="app-icons">
+        {% for item in site.data.prozin.apps %}
+            <a
+                href="{{ item.url }}"
+                data-pat-switch="
+                    #app-space active-app-* active-app-{{ item.name | slugify }} 
+                        && 
+                    #app-space state-* state-on"
+                data-pat-inject="
+                    source: #app-space;
+                    target: #app-space;
+                    &&
+                    source: #global-nav::element;
+                    target: #global-nav::element;
+                    history: record;"
+                class="
+                    app-icon 
+                    pat-switch 
+                    pat-inject 
+                    {{ item.name | slugify }}">
+                {%- include patterns/i18n id=item.i18n -%}
+            </a>
+        {% endfor %}
+    </nav>
+</div>

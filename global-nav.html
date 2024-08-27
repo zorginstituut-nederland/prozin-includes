@@ -24,16 +24,16 @@
                 <span 
                     class="app-label">
                     {{ layout.app_name }}
-                    <a                     
+                    <button                     
                         title="{% include patterns/i18n id='label_apps' %}" 
                         href="/dialogues/apps/"
                         class="
-                            close-button
-                            icon 
-                            pat-inject"
-                        data-pat-inject="
-                            history: record; 
-                            scroll: #main">Close</a>
+                            pat-switch
+                            close-button"
+                        data-pat-switch="
+                            #app-space active-app-* active-app-none 
+                              && 
+                            #app-space state-* state-paused">Close</button>
                 </span>
             {% else %}
                 {% unless page.layout == "prozin/landing-apps" %}
@@ -45,7 +45,7 @@
                             class="homepage pat-inject" 
                             data-pat-inject="history: record; scroll: #site-header" href="/">
                     {% endif %}
-                        {{ site.data.ui.label_site_name[site.data.config.lang] }}</a>
+                        {{- site.data.ui.label_site_name[site.data.config.lang] -}}</a>
                 {% endunless %}
                 
                 {% if page.url contains 'zoekresultaten' %}
