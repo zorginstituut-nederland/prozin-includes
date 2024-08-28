@@ -1,22 +1,29 @@
 <div 
-    class="page-module type-apps">
+    class="
+        page-module 
+        type-apps">
     <nav 
         class="app-icons">
         {% for item in site.data.prozin.apps %}
             <a
                 href="{{ item.url }}"
                 data-pat-switch="
-                    .app-frame state-* state-inactive
+                    selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                      &&
+                    selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-on
+                      &&
+                    selector: #app-space .pane; remove: state-*; add: state-inactive
+                      &&
+                    selector: #app-space .app-frame#app-{{ item.name | slugify }}; remove: state-*; add: state-active
                       &&
                     #app-{{ item.name | slugify }} state-* state-active
                       && 
-                    #app-space state-* state-on"
+                    #app-space state-* state-on
+                      && 
+                    #apps-trigger current"
                 data-pat-inject="
                     source: #app-{{ item.name | slugify }};
                     target: #app-{{ item.name | slugify }};
-                    &&
-                    source: #global-nav::element;
-                    target: #global-nav::element;
                     history: record;"
                 class="
                     app-icon 

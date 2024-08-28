@@ -1,0 +1,43 @@
+<div
+    class="
+        {% if page.layout contains 'landing-apps' or page.layout contains '/apps/' %}
+            state-on"
+        {% else %}
+            state-paused
+        {% endif %}"
+    id="app-space">
+    <div 
+        class="
+            {%- if page.layout contains 'landing-apps' -%}
+                state-active
+            {%- else -%}
+                state-inactive
+            {%- endif %}
+            pane 
+            app-launchpad"
+        id="app-launchpad">
+        <div 
+            class="container">
+            {% include prozin/app-launcher.html %}
+        </div>
+    </div>
+    {% for app in site.data.prozin.apps %}
+        <div
+            id="app-{{ app.name | slugify }}" 
+            class="
+            pane 
+            app-frame
+            {% if app.name == page.app_name or app.name == layout.app_name -%}
+                state-active
+            {% else -%}
+                state-inactive
+            {%- endif -%}
+            ">
+            <!-- App content starts here… -->
+            {%- if app.name == page.app_name or app.name == layout.app_name -%}
+                {{ content }}
+            {%- endif -%}
+            <!-- App content ends here… -->
+        </div>
+    {% endfor %}
+</div>
