@@ -36,6 +36,16 @@
             <!-- App content starts here… -->
             {%- if app.name == page.app_name or app.name == layout.app_name -%}
                 {{ content }}
+            {% else %}
+                <a 
+                    class="
+                        app-loader
+                        pat-inject"
+                    data-pat-inject="
+                        trigger: autoload-visible; 
+                        target: self::element; 
+                        source: #app-{{ app.name | slugify }}"
+                    href="{{ app.url }}">{%- include patterns/i18n id="label_loading_ell" -%}</a>
             {%- endif -%}
             <!-- App content ends here… -->
         </div>

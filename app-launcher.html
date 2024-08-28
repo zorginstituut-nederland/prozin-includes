@@ -5,8 +5,7 @@
     <nav 
         class="app-icons">
         {% for item in site.data.prozin.apps %}
-            <a
-                href="{{ item.url }}"
+            <button
                 data-pat-switch="
                     selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
                       &&
@@ -31,7 +30,7 @@
                     pat-inject 
                     {{ item.name | slugify }}">
                 {%- include patterns/i18n id=item.i18n -%}
-            </a>
+            </button>
         {% endfor %}
     </nav>
 </div>
