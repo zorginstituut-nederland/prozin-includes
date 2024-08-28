@@ -31,6 +31,8 @@
                         id="tab-{{ item.name | slugify }}">
                         <span 
                             data-pat-switch="
+                                #apps-trigger current
+                                  &&
                                 selector: #app-space .pane; remove: state-*; add: state-inactive
                                   &&
                                 selector: #app-space .app-frame#app-{{ item.name | slugify }}; remove: state-*; add: state-active
@@ -330,6 +332,8 @@
                         pat-inject
                         pat-switch"
                     data-pat-switch="
+                        selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                          &&
                         selector: #app-space .pane; remove: state-*; add: state-inactive
                           &&
                         selector: #app-space .app-launchpad; remove: state-*; add: state-active
