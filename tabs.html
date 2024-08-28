@@ -1,0 +1,95 @@
+<nav 
+    id="tabs">
+    <div 
+        id="dashboard-breadcrumbs"
+        class="breadcrumbs">
+        <a 
+            class="
+                pat-inject
+                pat-switch"
+            data-pat-switch="
+                #app-space state-* state-paused
+                "
+            data-pat-inject="
+                source: #content;
+                target: #content;
+                    &&
+                source: #dashboard-breadcrumbs;
+                target: #dashboard-breadcrumbs;
+                history: record;
+                "
+            href="/">{{- site.data.ui.label_site_name[site.data.config.lang] -}}</a>
+        {% if page.collection %}
+            <a
+                href="/beheer/index"
+                class="pat-inject"
+                data-pat-inject="
+                    source: #app-dashboard;
+                    target: #app-dashboard;
+                        &&
+                    source: #dashboard-breadcrumbs;
+                    target: #dashboard-breadcrumbs;
+                    history: record;">{% include patterns/i18n id="label_management" %}</a>
+            <a>{{ page.collection | capitalize }}</a>
+        {% else %}
+            <a>{% include patterns/i18n id="label_management" %}</a>
+        {% endif %}
+    </div>
+    <div 
+        class="tabs pat-tabs">
+        {% for item in site.data.prozin.apps %}
+            {% unless item.visible == false %}
+                <span 
+                    class="
+                        {% if item.name == page.app_name or item.name == layout.app_name %}
+                            state-on
+                        {% else %}
+                            state-off
+                        {% endif %}
+                        {{ item.name | slugify }}
+                        tab"
+                    id="tab-{{ item.name | slugify }}">
+                    <img 
+                        src="/assets/app-icons/{{ item.name | slugify }}.svg" 
+                        alt="" 
+                        class="
+                            app-icon
+                            app-{{ item.name | slugify }}" />
+                    <span 
+                        data-pat-switch="
+                            #apps-trigger current
+                            &&
+                            selector: #app-space .pane; remove: state-*; add: state-inactive
+                            &&
+                            selector: #app-space .app-frame#app-{{ item.name | slugify }}; remove: state-*; add: state-active
+                            &&
+                            #app-{{ item.name | slugify }} state-* state-active
+                            &&  
+                            selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                            &&
+                            selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-on"
+                        class="
+                            label
+                            pat-switch">
+                        {{ item.name }}
+                    </span>
+                    <button                     
+                        title="{% include patterns/i18n id='label_close_imp' %}" 
+                        class="
+                            pat-switch
+                            close-button"
+                        data-pat-switch="
+                            selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                                &&
+                            selector: #app-space .pane; remove: state-*; add: state-inactive
+                                &&
+                            selector: #app-launchpad; remove: state-*; add: state-active
+                                &&
+                            #app-{{ item.name | slugify }} state-* state-inactive
+                                &&
+                            selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-off">{%- include patterns/i18n id="label_close_imp" -%}</button>
+                </span>
+            {% endunless %}
+        {% endfor %}
+    </div>
+</nav>

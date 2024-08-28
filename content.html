@@ -21,6 +21,8 @@
 	            {{ site.data.prozin.ui[page.notification][site.data.config.lang] }}
 	        </p>
 	    {% endif %}
-        {{ content }}  
+        {%- unless layout.page_type == 'dashboard' or page.url contains '/apps' -%}
+            {{ content }}  
+        {%- endunless -%}
     </div>
 </div>

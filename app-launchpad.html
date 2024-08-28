@@ -1,0 +1,35 @@
+<div 
+    class="
+        page-module 
+        type-apps">
+    <nav 
+        class="app-tiles">
+        {% for item in site.data.prozin.apps %}
+            {% unless item.visible == false %}
+              <button
+                  data-pat-switch="
+                      selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                        &&
+                      selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-on
+                        &&
+                      selector: #app-space .pane; remove: state-*; add: state-inactive
+                        &&
+                      selector: #app-space .app-frame#app-{{ item.name | slugify }}; remove: state-*; add: state-active
+                        &&
+                      #app-{{ item.name | slugify }} state-* state-active
+                        && 
+                      #app-space state-* state-on"
+                  class="
+                      app-tile 
+                      pat-switch 
+                      {{ item.name | slugify }}">
+                  <img 
+                    class="app-icon app-{{ item.name | slugify }}"
+                    src="/assets/app-icons/{{ item.name | slugify }}.svg" 
+                    alt="">
+                  {%- include patterns/i18n id=item.i18n -%}
+              </button>
+            {% endunless %}
+        {% endfor %}
+    </nav>
+</div>

@@ -15,7 +15,7 @@
                     {% for item in layout.sub_nav_prepend %}
                         <li>
                             <a 
-                                title="{{ item.description }}" 
+                                title="{{ item.description }}{{ this_target }}" 
                                 class="pat-inject {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
                                 data-pat-inject="history: record; scroll: #main" 
                                 href="{{ item.url }}">{% include patterns/i18n id=item.name %}</a>
@@ -26,8 +26,16 @@
                             {% for collection in item.collection %}
                                 <li>
                                     <a 
-                                        class="pat-inject {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
-                                        data-pat-inject="history: record; scroll: #main" 
+                                        class="
+                                            pat-inject 
+                                            {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
+                                        data-pat-inject="
+                                            source: #app-dashboard; 
+                                            target: #app-dashboard; 
+                                              &&
+                                            source: #dashboard-breadcrumbs;
+                                            target: #dashboard-breadcrumbs;
+                                            history: record; scroll: #main" 
                                         href="{{ collection.url }}">{% include patterns/i18n id=collection.i18n %}</a>
                                 </li>
                             {% endfor %}
@@ -36,8 +44,16 @@
                             {% for collection in item.collection %}
                                 <li>
                                     <a 
-                                        class="pat-inject {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
-                                        data-pat-inject="history: record; scroll: #main" 
+                                        class="
+                                            pat-inject 
+                                            {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
+                                        data-pat-inject="
+                                            source: #app-dashboard; 
+                                            target: #app-dashboard; 
+                                              &&
+                                            source: #dashboard-breadcrumbs;
+                                            target: #dashboard-breadcrumbs;
+                                            history: record; scroll: #main" 
                                         href="{{ collection.url }}">{% include patterns/i18n id=collection.i18n %}</a>
                                 </li>
                             {% endfor %}
