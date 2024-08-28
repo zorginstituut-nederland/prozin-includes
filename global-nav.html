@@ -54,6 +54,8 @@
                                 pat-toggle
                                 close-button"
                             data-pat-switch="
+                                selector: #tabs .tab.state-on; remove: state-*; add: state-dormant;
+                                  &&
                                 selector: #app-space .pane; remove: state-*; add: state-inactive
                                   &&
                                 selector: #app-space .pane.app-launchpad; remove: state-*; add: state-active
@@ -62,7 +64,7 @@
                                   && 
                                 #app-space state-* state-on
                                   &&
-                                selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-off">Close</button>
+                                selector: #tabs .tab#tab-{{ item.name | slugify }}; remove: state-*; add: state-off">{%- include patterns/i18n id="label_close_imp" -%}</button>
                     </span>
                 {% endfor %}
             </div>

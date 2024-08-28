@@ -1,0 +1,26 @@
+<div 
+    id="content" 
+    class="
+        {% if page.compare_count %}compare-count-{{ page.compare_count }}{% endif %} 
+        spotlight-off 
+        {{ layout.content-class }}">
+	{% if page.hero %}
+        {% unless page.sub_nav %}
+    		<figure 
+                id="hero">
+    			<img src="{{ page.hero }}" alt="" />
+    		</figure>
+        {% endunless %}
+	{% endif %}
+    <div 
+        class="container">	
+	    {% if page.notification %}
+	        <p   
+                class="pat-notification success"
+	            data-pat-notification="type: banner; class: success">
+	            {{ site.data.prozin.ui[page.notification][site.data.config.lang] }}
+	        </p>
+	    {% endif %}
+        {{ content }}  
+    </div>
+</div>
