@@ -1,6 +1,15 @@
+{%- if layout.app_name -%}
+    {%- capture url_fragment -%}
+        #app-{{ layout.app_name | slugify }}
+    {%- endcapture -%}
+{%- endif -%}
 {% if layout.back_button %}
     <a 
-        data-pat-inject="history: record; scroll: {{ layout.back_button.scroll | default '#main' }}"
-        class="pat-back-button pat-inject"
-        href="{{ layout.back_button.url }}">{{ layout.back_button.label }}</a>
+        data-pat-inject="
+            history: record; 
+            scroll: {{ layout.back_button.scroll | default '#main' }}"
+        class="
+            pat-back-button 
+            pat-inject"
+        href="{{ layout.back_button.url }}{{ url_fragment }}">{{ layout.back_button.label }}</a>
 {% endif %}
