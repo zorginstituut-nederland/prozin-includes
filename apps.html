@@ -19,7 +19,10 @@
                 {%- endif -%}
             ">
             <!-- App content starts here… -->
-            {%- if app.name == page.app_name or app.name == layout.app_name -%}
+            {% if app.url == '#' %}
+                <p 
+                    class="coming-soon">Coming soon…</p>
+            {% elsif app.name == page.app_name or app.name == layout.app_name %}
                 {{ content }}
             {% else %}
                 <a 
@@ -29,9 +32,10 @@
                     data-pat-inject="
                         trigger: autoload-visible; 
                         target: self::element; 
-                        source: #app-{{ app.name | slugify }}"
+                        source: #app-{{ app.name | slugify }};
+                        history: record"
                     href="{{ app.url }}">{%- include patterns/i18n id="label_loading_ell" -%}</a>
-            {%- endif -%}
+            {% endif %}
             <!-- App content ends here… -->
         </div>
     {% endfor %}

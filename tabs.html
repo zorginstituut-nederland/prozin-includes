@@ -65,16 +65,46 @@
                             <ul 
                                 class="menu">
                                 <li>
-                                    <a href="#" class="icon-info">About {{ layout.app_name }}</a>
+                                    <a 
+                                        href="#" 
+                                        class="icon-info">About {{ layout.app_name }}</a>
                                 </li>
                                 <li>
-                                    <a href="#" class="icon-help">{%- include patterns/i18n id="label_help" -%}</a>
+                                    <a 
+                                        data-pat-switch="
+                                            selector: #tabs .tab.state-on; 
+                                            remove: state-*; 
+                                            add: state-dormant; 
+                                              && 
+                                            selector: #tabs .tab#tab-help; 
+                                            remove: state-*; 
+                                            add: state-on 
+                                              && 
+                                            selector: #app-space .pane; 
+                                            remove: state-*; 
+                                            add: state-inactive 
+                                              && 
+                                            selector: #app-space .app-frame#app-help; 
+                                            remove: state-*; 
+                                            add: state-active 
+                                              && 
+                                            #app-help state-* state-active 
+                                              && 
+                                            #app-space state-* state-on"
+                                        class="
+                                            close-panel
+                                            icon-help
+                                            pat-switch">{%- include patterns/i18n id="label_help" -%}</a>
                                 </li>
                                 <li>
-                                    <a href="#" class="icon-bookmark-empty">Bookmark this app</a>
+                                    <a 
+                                        href="#" 
+                                        class="icon-bookmark-empty">Bookmark this app</a>
                                 </li>
                                 <li>
-                                    <a href="#" class="icon-cog">Settings & permissions</a>
+                                    <a 
+                                        href="#" 
+                                        class="icon-cog">Settings & permissions</a>
                                 </li>
                                 <li>
                                     <a 
