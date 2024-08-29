@@ -47,7 +47,7 @@
                                                 &&
                                                 source: #dashboard-breadcrumbs;
                                                 target: #dashboard-breadcrumbs;
-                                                history: record; scroll: #main" 
+                                                history: record; scroll: top" 
                                             href="{{ collection.url }}">{% include patterns/i18n id=collection.i18n %}</a>
                                     </li>  
                                 {% endunless %}
@@ -66,7 +66,7 @@
                                               &&
                                             source: #dashboard-breadcrumbs;
                                             target: #dashboard-breadcrumbs;
-                                            history: record; scroll: #main" 
+                                            history: record; scroll: top" 
                                         href="{{ collection.url }}">{% include patterns/i18n id=collection.i18n %}</a>
                                 </li>
                             {% endfor %}
@@ -80,8 +80,12 @@
                                     pat-inject 
                                     {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
                                 data-pat-inject="
-                                    history: record; 
-                                    scroll: #main" 
+                                    source: #app-dashboard; 
+                                    target: #app-dashboard; 
+                                    &&
+                                    source: #dashboard-breadcrumbs;
+                                    target: #dashboard-breadcrumbs;
+                                    history: record; scroll: top"  
                                 href="{{ item.url }}{{ url_fragment }}">{{ site.data.prozin.ui[item.name][site.data.config.lang] }}</a>
                         </li>
                     {% endfor %}
@@ -90,7 +94,13 @@
                             <a 
                                 title="{{ item.description }}" 
                                 class="pat-inject {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
-                                data-pat-inject="history: record; scroll: #main" 
+                                data-pat-inject="
+                                    source: #app-dashboard; 
+                                    target: #app-dashboard; 
+                                    &&
+                                    source: #dashboard-breadcrumbs;
+                                    target: #dashboard-breadcrumbs;
+                                    history: record; scroll: top" 
                                 href="{{ item.url }}{{ url_fragment }}">{{ site.data.prozin.ui[item.name][site.data.config.lang] }}</a>
                         </li>
                     {% endfor %}
@@ -99,7 +109,13 @@
                             <a 
                                 title="{{ item.description }}" 
                                 class="pat-inject {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
-                                data-pat-inject="history: record; scroll: #main" 
+                                data-pat-inject="
+                                    source: #app-dashboard; 
+                                    target: #app-dashboard; 
+                                    &&
+                                    source: #dashboard-breadcrumbs;
+                                    target: #dashboard-breadcrumbs;
+                                    history: record; scroll: top" 
                                 href="{{ item.url }}{{ url_fragment }}">{% include patterns/i18n id=item.name %}</a>
                         </li>
                     {% endfor %}

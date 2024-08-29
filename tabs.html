@@ -19,17 +19,14 @@
                 history: record;
                 "
             href="/">{{- site.data.ui.label_site_name[site.data.config.lang] -}}</a>
-        {% if page.collection %}
-            <a
-                href="/beheer/index"
-                class="pat-inject"
-                data-pat-inject="
-                    source: #app-dashboard;
-                    target: #app-dashboard;
-                        &&
-                    source: #dashboard-breadcrumbs;
-                    target: #dashboard-breadcrumbs;
-                    history: record;">{% include patterns/i18n id="label_management" %}</a>
+        {% if page.title and page.title_in_breadcrumbs %}
+            {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
+            <a>{{ page.title }}</a>
+        {% elsif layout.title and layout.title_in_breadcrumbs %}
+            {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
+            <a>{{ layout.title }}</a>
+        {% elsif page.collection %}
+            {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
             <a>{{ page.collection | capitalize }}</a>
         {% else %}
             <a>{% include patterns/i18n id="label_management" %}</a>
