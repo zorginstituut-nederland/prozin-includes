@@ -49,12 +49,48 @@
                         {{ item.name | slugify }}
                         tab"
                     id="tab-{{ item.name | slugify }}">
-                    <img 
-                        src="/assets/style/app-icons/{{ item.name | slugify }}.svg" 
-                        alt="" 
+                    <a 
                         class="
-                            app-icon
-                            app-{{ item.name | slugify }}" />
+                            pat-tooltip
+                            app-menu-trigger"
+                        data-pat-tooltip="
+                            position-list: tl; 
+                            source: ajax"
+                        href="#app-menu-{{ item.name | slugify }}">
+                        <img 
+                            src="/assets/style/app-icons/{{ item.name | slugify }}.svg" 
+                            alt="" 
+                            class="
+                                app-icon
+                                app-{{ item.name | slugify }}" />
+                        <template 
+                            id="app-menu-{{ item.name | slugify }}">
+                            <ul 
+                                class="menu">
+                                <li>
+                                    <a href="#" class="icon-info">About {{ layout.app_name }}</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="icon-help">{%- include patterns/i18n id="label_help" -%}</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="icon-bookmark-empty">Bookmark this app</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="icon-cog">Settings & permissions</a>
+                                </li>
+                                <li>
+                                    <a 
+                                        class="
+                                            icon-3909-kruis
+                                            pat-forward
+                                            close-panel"
+                                        data-pat-forward="selector: #close-button-app-{{ item.name | slugify }}"
+                                        href="#close-button-app-{{ item.name | slugify }}">{%- include patterns/i18n id="label_close_imp" -%}</a>
+                                </li>
+                            </ul>
+                        </template>
+                    </a>
                     <span 
                         data-pat-switch="
                             #apps-trigger current
@@ -73,7 +109,8 @@
                             pat-switch">
                         {{ item.name }}
                     </span>
-                    <button                     
+                    <button             
+                        id="close-button-app-{{ item.name | slugify }}"        
                         title="{% include patterns/i18n id='label_close_imp' %}" 
                         class="
                             pat-switch
