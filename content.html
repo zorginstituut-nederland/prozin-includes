@@ -4,6 +4,9 @@
         {% if page.compare_count %}compare-count-{{ page.compare_count }}{% endif %} 
         spotlight-off 
         {{ layout.content-class }}">
+    {% if page.browse-bar or layout.browse-bar %}
+        {% include prozin/browse-bar.html %}
+    {% endif %}
 	{% if page.hero %}
         {% unless page.sub_nav %}
     		<figure 
@@ -13,11 +16,16 @@
         {% endunless %}
 	{% endif %}
     <div 
-        class="container">	
+        class="
+            container">	
 	    {% if page.notification %}
 	        <p   
-                class="pat-notification success"
-	            data-pat-notification="type: banner; class: success">
+                class="
+                    pat-notification 
+                    success"
+	            data-pat-notification="
+                    type: banner; 
+                    class: success">
 	            {{ site.data.prozin.ui[page.notification][site.data.config.lang] }}
 	        </p>
 	    {% endif %}
