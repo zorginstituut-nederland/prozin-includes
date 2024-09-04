@@ -4,7 +4,7 @@
     {%- endcapture -%}
 {%- endif -%}
 
-{% if page.sub_nav or page.sub_nav_prepend or page.sub_nav_append %}
+{% if page.sub_nav or page.sub_nav_prepend or page.sub_nav_append or page.layout contains 'dashboard' %}
     {% unless page.layout == 'landing-toc' %}
         <div 
             id="sub-nav">
