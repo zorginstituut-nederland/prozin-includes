@@ -35,7 +35,7 @@
                     {% if page.layout contains 'dashboard' %}
                         {% for item in site.data.content-types %}
                             {% for collection in item.collection %}
-                                {% unless collection.standalone == false %}
+                                {% unless collection.standalone == true %}
                                     <li>
                                         <a 
                                             class="
