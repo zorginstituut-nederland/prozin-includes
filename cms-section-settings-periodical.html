@@ -5,7 +5,8 @@
         {% include patterns/form-field-auto-save-attributes %}
         class="{% include patterns/form-field-auto-save-classes %}">
         {% include patterns/i18n id="label_template" %}
-        <select>
+        <select
+            tabindex="0">
             <option value="">Volledige inhoud van nieuwsberichten</option>
             <option value="">Samenvattingen van nieuwsberichten met links</option>
         </select>
@@ -20,6 +21,7 @@
         <label>
             {% include patterns/i18n id="label_show_images" %}
             <input
+                tabindex="0"
                 name="ticked" 
                 type="checkbox">
         </label>
@@ -29,7 +31,8 @@
         {% include patterns/form-field-auto-save-attributes %}
         class="{% include patterns/form-field-auto-save-classes %}">
         {% include patterns/i18n id="label_frequency" %}
-        <select>
+        <select
+            tabindex="0">
             <option>{%- include patterns/i18n id="patterns.label_daily" -%}</option>
             <option>{%- include patterns/i18n id="patterns.label_weekly" -%}</option>
             <option>{%- include patterns/i18n id="patterns.label_monthly" -%}</option>

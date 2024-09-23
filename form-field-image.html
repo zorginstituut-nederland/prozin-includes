@@ -8,11 +8,13 @@
             alt="" 
             src="{{ include.image }}" />
         <button
+            tabindex="0"
             type="submit"
             formaction="/dialogues/cms/edit-news-item"
             class="small default pat-button">{% include patterns/i18n id="label_remove_image_imp" %}</button>
     {% else %}
         <a 
+            tabindex="0"
             href="/dialogues/image-bank/panel-select-image-image-bank#document-content"
             data-pat-modal="class: large panel" 
             class="small default pat-button pat-modal">{% include patterns/i18n id="label_select_from_image_bank_imp" %}</a>
