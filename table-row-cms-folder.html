@@ -153,20 +153,17 @@
                     {% include prozin/more-menu-item-history.html %}
                     {% include prozin/more-menu-item-compare-versions.html %}
 
-                    {% unless item.layout contains 'news-flash' %}
-
-                        <!-- List exepted content types for these items in the condition above. -->
-
-                        {% if item.state == 'Archived' %}
-                            {% include prozin/more-menu-item-unarchive.html %}
-                        {% else %}
-                            {% include prozin/more-menu-item-archive.html %}
-                        {% endif %}
-                        
-                        {% if item.state == 'Draft' %}
-                            {%- include prozin/more-menu-item-delete-draft.html -%}
-                        {% else %}
-                            {%- unless item.state == 'Archived' -%}
+                    {% if item.state == 'Archived' %}
+                        {% include prozin/more-menu-item-unarchive.html %}
+                    {% else %}
+                        {% include prozin/more-menu-item-archive.html %}
+                    {% endif %}
+                    
+                    {% if item.state == 'Draft' %}
+                        {%- include prozin/more-menu-item-delete-draft.html -%}
+                    {% else %}
+                        {%- unless item.state == 'Archived' -%}
+                            {% unless item.layout contains 'news-flash' %}
                                 <li>
                                     <a 
                                         class="pat-inject icon-update" 
@@ -174,8 +171,8 @@
                                         href="/dialogues/cms/new-general-article">{%- include patterns/i18n id="label_new_version" -%}</a>
                                 </li>
                             {%- endunless -%}
-                        {% endif %}
-                    {% endunless %}
+                        {%- endunless -%}
+                    {% endif %}
 
                 {% endif %}
             </ul>
