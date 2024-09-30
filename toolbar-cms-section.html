@@ -178,7 +178,7 @@
             <button 
                 type="button"
                 data-pat-toggle="
-                    selector: #content;
+                    selector: #app-{{ page.application | slugify | default: 'dashboard' }} .app-body;
                     value: mode-select;
                 "
                 class="icon pat-toggle select">Selecteer</button>
