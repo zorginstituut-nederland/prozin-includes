@@ -19,15 +19,12 @@
                 history: record;
                 "
             href="/">{{- site.data.ui.label_site_name[site.data.config.lang] -}}</a>
-        {% if page.title and page.title_in_breadcrumbs %}
+        {% if page.layout == 'prozin/landing-cms-settings' %}
             {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
-            <a>{{ page.title }}</a>
-        {% elsif layout.title and layout.title_in_breadcrumbs %}
+            <a>{%- include patterns/i18n id="label_settings" -%}</a>
+        {% elsif page.collection and page.layout contains 'landing-cms' %}
             {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
-            <a>{{ layout.title }}</a>
-        {% elsif page.collection %}
-            {% include prozin/apps/dashboard/breadcrumb-element-management.html %}
-            <a>{{ page.collection | capitalize }}</a>
+            <a>{{- page.collection | capitalize -}}</a>
         {% else %}
             <a>{% include patterns/i18n id="label_management" %}</a>
         {% endif %}
