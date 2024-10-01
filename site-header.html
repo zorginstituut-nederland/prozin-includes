@@ -41,44 +41,5 @@
                   id="login">{{ site.data.prozin.ui.label_logged_in_as[site.data.config.lang] }} {{ site.data.prozin.personae[site.data.config.persona]first_name }} {{ site.data.prozin.personae[site.data.config.persona]last_name }}</a> -->
           {% endif %}
       </div>
-      <div 
-          id="login-menu" 
-          hidden>
-      	<ul 
-            class="menu">
-              {% unless site.user == 'anonymous' %}
-                  <li>
-                      <a href="/users/{{ site.data.prozin.personae[site.data.config.persona]first_name | slugify }}-{{ site.data.prozin.personae[site.data.config.persona]last_name | slugify }}" 
-                         class="pat-inject icon-user" 
-                         data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_my_profile[site.data.config.lang] }}</a>
-                  </li>
-                  <li>
-                    <a href="/dialogues/personal/bookmarks" 
-                       class="icon-bookmark pat-inject" 
-                       data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_bookmarks[site.data.config.lang] }}</a>
-                  </li>
-                  <li>
-                      <a href="/dialogues/personal/preferences" 
-                         class="pat-inject icon-cog" 
-                         data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_preferences[site.data.config.lang] }}</a>
-                  </li>
-              {% endunless %}
-      		<li>
-      			<a href="/dialogues/login/password-change" 
-                     class="icon-key pat-inject" 
-                     data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_change_password[site.data.config.lang] }}</a>
-      		</li>
-      		<li>
-      			<form 
-                    class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main"
-                    action="/dialogues/login/">
-      				<button 
-                        type="submit" 
-                        class="icon-exit" >{{ site.data.prozin.ui.label_log_out[site.data.config.lang] }}</button>
-      			</form>
-      		</li>
-      	</ul>
-      </div>
     {% endunless %}
 </div>

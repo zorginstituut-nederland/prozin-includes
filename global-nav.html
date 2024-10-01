@@ -120,31 +120,41 @@
                         <a 
                             href="/help" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_help" -%}</a>
+                            data-pat-inject="
+                                history: record; 
+                                scroll: #main">{%- include patterns/i18n id="label_help" -%}</a>
                     {% elsif page.parent == 'Beheer' or layout.parent == 'Beheer' %}
                         <a 
                             href="/beheer" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">
+                            data-pat-inject="
+                                history: record; 
+                                scroll: #main">
                             {%- include patterns/i18n id="label_management" -%}
                         </a>
                     {% elsif page.parent == 'Manage' or layout.parent == 'Manage' %}
                         <a 
                             href="/manage" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
+                            data-pat-inject="
+                                history: record; 
+                                scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% elsif page.title == 'Beheer' %}
                         <a>{%- include patterns/i18n id="label_management" -%}</a>
                     {% elsif page.parent == 'Fabrikanten' or layout.parent == 'Fabrikanten' %}
                         <a  
                             href="/fabrikanten" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_manufacturers[site.data.config.lang] }}</a>
+                            data-pat-inject="
+                                history: record; 
+                                scroll: #main">{{ site.data.prozin.ui.label_manufacturers[site.data.config.lang] }}</a>
                     {% else %}
                         <a 
                             href="{% if page.collection == 'editorial' %}/editorial/{% endif %}/{{ page.parent | slugify }}" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
+                            data-pat-inject="
+                                history: record; 
+                                scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% endif %}
                 {% else %}
                     {% if page.collection %}
@@ -314,6 +324,50 @@
                         src="/dialogues/users/avatars/{{ site.data.prozin.personae[site.data.config.persona]first_name | slugify }}-{{ site.data.prozin.personae[site.data.config.persona]last_name | slugify }}.jpg" 
                         alt="" />
                 </a>
+                <template 
+                    id="login-menu" >
+                    <ul 
+                        class="menu">
+                        {% unless site.user == 'anonymous' %}
+                            <li>
+                                <a 
+                                    href="/dialogues/users/my-profile#product-space" 
+                                    class="
+                                        pat-inject 
+                                        icon-user" 
+                                    data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_my_profile" -%}</a>
+                            </li>
+                            <li>
+                                <a 
+                                    href="/dialogues/personal/bookmarks" 
+                                    class="icon-bookmark pat-inject" 
+                                    data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_bookmarks[site.data.config.lang] }}</a>
+                            </li>
+                            <li>
+                                <a 
+                                    href="/dialogues/personal/preferences" 
+                                    class="pat-inject icon-cog" 
+                                    data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_preferences[site.data.config.lang] }}</a>
+                            </li>
+                        {% endunless %}
+                        <li>
+                            <a 
+                                href="/dialogues/login/password-change" 
+                                class="icon-key pat-inject" 
+                                data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_change_password[site.data.config.lang] }}</a>
+                        </li>
+                        <li>
+                            <form 
+                                class="pat-inject" 
+                                data-pat-inject="history: record; scroll: #main"
+                                action="/dialogues/login/">
+                                <button 
+                                    type="submit" 
+                                    class="icon-exit" >{{ site.data.prozin.ui.label_log_out[site.data.config.lang] }}</button>
+                            </form>
+                        </li>
+                    </ul>
+                </template>
             {% endif %}
         </nav>
 
