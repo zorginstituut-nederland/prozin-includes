@@ -2,6 +2,8 @@
     {%- capture url_fragment -%}
         #app-{{ layout.app_name | slugify }}
     {%- endcapture -%}
+{%- else -%}
+    {%- assign url_fragment = include.url-fragment -%}
 {%- endif -%}
 {% if layout.back_button %}
     <a 
