@@ -1,6 +1,8 @@
-<ol 
+<!-- <ol 
     id="downloads-{{ include.title | slugify }}"
-    class="pat-sortable sortable-blocks">
+    class="
+        pat-sortable 
+        sortable-blocks">
     {% for item in page.downloads %}
         {% for download in item.files %}
             {% include prozin/cms-download-item.html %}
@@ -16,4 +18,11 @@
             pat-button 
             pat-modal 
             icon-3937-plus">{% include patterns/i18n id="label_attachment" %}</a>
-</div>
+</div> -->
+
+{% include patterns/form-field-attachments.html
+    data=page.downloads
+    edit-panel="/dialogues/cms/panel-edit-document#document-content"
+    picker="/dialogues/cms/panel-add-document#document-content"
+    edit-panel-size="medium"
+    %}
