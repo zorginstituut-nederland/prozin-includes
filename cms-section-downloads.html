@@ -20,9 +20,23 @@
             icon-3937-plus">{% include patterns/i18n id="label_attachment" %}</a>
 </div> -->
 
-{% include patterns/form-field-attachments.html
+<!-- {% include patterns/form-field-attachments.html
     data=page.downloads
     edit-panel="/dialogues/cms/panel-edit-document#document-content"
     picker="/dialogues/cms/panel-add-document#document-content"
     edit-panel-size="medium"
+    %} -->
+     
+{%- assign this_source = page.attachments -%}
+
+{% include patterns/sortable-files.html
+    id="attachments"
+    source=page.attachments
+    data=page.downloads
+    edit-panel="/dialogues/cms/panel-edit-document#document-content"
+    picker="/dialogues/cms/panel-add-document#document-content" %}
+
+{% include patterns/sortable-files-button-bar.html
+    picker="/dialogues/cms/panel-add-document#document-content"
     %}
+
