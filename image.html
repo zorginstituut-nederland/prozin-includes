@@ -1,12 +1,16 @@
 <figure
-	class="{{ include.class }}">	
+	class="
+		pat-image
+		{{ include.class }}">	
 	<a 
 		{%- if include.src -%}
 			href="{{ include.src }}" 
 		{%- endif -%}
 		class="pat-gallery">
 		<picture
-			class="picture">
+			class="
+				pat-picture
+				picture">
 			{% if include.src %}
 				<img 
 					src="{{ include.src }}"
