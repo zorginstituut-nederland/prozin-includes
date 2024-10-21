@@ -29,7 +29,14 @@
                                     class="pat-inject"
                                     href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
                                     data-pat-inject="history: record; scroll: #main"
-                                {% endunless %}>{{ this_persona.first_name }} {{ this_persona.last_name }}</a>
+                                {% endunless %}>{{ this_persona.first_name }} {{ this_persona.last_name }}  
+                                {% if this_persona.state == 'inactive' %}
+                                    <em
+                                        class="
+                                            status-marker 
+                                            inactive">Inactief</em>
+                                {% endif %}                 
+                            </a>
                             <template
                                 id="user-{{ this_persona.last_name | slugify }}">
                                 <ul 
@@ -89,15 +96,13 @@
                         <td
                             class="role">
                             {{ this_persona.role }}
-                            {% if this_persona.state == 'inactive' %}
+                            {% if this_persona.accepted == false %}
                                 <em
                                     class="
                                         status-marker 
-                                        inactive">Inactief</em>
-                            {% elsif this_persona.accepted == false %}
-                                <em
-                                    class="status-marker unapproved warning">(Nog niet geaccepteerd)</em>
-                            {% endif %}
+                                        unapproved 
+                                        warning">(Nog niet geaccepteerd)</em>
+                            {% endif %}  
                         </td>
                         <td
                             class="functions">
