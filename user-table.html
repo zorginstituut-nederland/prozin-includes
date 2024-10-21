@@ -13,20 +13,21 @@
             </tr>
         </thead>
         <tbody>
-                {% for item in site.data.personae %}
+                {% for item in site.data.prozin.personae %}
                 {% assign this_persona = item[1] %}
                 {% if this_persona.role == 'Member' or this_persona.role == 'Administrator' or this_persona.role == 'Contributor' %}
                     {% if page.role == 'Regular' and this_persona.role == 'Owner' %}
                         {% assign show_this = false %}
                     {% endif %}
                     {% unless show_this == false %}
-                        <tr>
+                        <tr
+                            class="state-{{ this_persona.state | default: 'active' }}">
                         <th
                             class="item-name">
                                 <a 
-                                href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
-                                class="pat-inject"
-                                data-pat-inject="history: record; scroll: #main">{{ this_persona.first_name }} {{ this_persona.last_name }}</a>
+                                    href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
+                                    class="pat-inject"
+                                    data-pat-inject="history: record; scroll: #main">{{ this_persona.first_name }} {{ this_persona.last_name }}</a>
                             <template
                                 id="user-{{ this_persona.last_name | slugify }}">
                                 <ul 
@@ -86,9 +87,11 @@
                         <td
                             class="role">
                             {{ this_persona.role }}
-                            {% if this_persona.last_name == 'Papadopoulus' %}
+                            {% if this_persona.state == 'inactive' %}
                                 <em
-                                    class="status-marker inactive">Inactief</em>
+                                    class="
+                                        status-marker 
+                                        inactive">Inactief</em>
                             {% elsif this_persona.accepted == false %}
                                 <em
                                     class="status-marker unapproved warning">(Nog niet geaccepteerd)</em>
@@ -97,7 +100,11 @@
                         <td
                             class="functions">
                             <a 
-                                class="icon icon-ellipsis-hor pat-tooltip tooltip-inactive" 
+                                class="
+                                    icon 
+                                    icon-ellipsis-hor 
+                                    pat-tooltip 
+                                    tooltip-inactive" 
                                 href="#user-{{ this_persona.last_name | slugify }}" 
                                 data-pat-tooltip="source: ajax; position-list: tr">More…</a>
                             </td>
