@@ -24,10 +24,12 @@
                             class="state-{{ this_persona.state | default: 'active' }}">
                         <th
                             class="item-name">
-                                <a 
-                                    href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
+                            <a 
+                                {% unless this_persona.state == 'inactive' %}
                                     class="pat-inject"
-                                    data-pat-inject="history: record; scroll: #main">{{ this_persona.first_name }} {{ this_persona.last_name }}</a>
+                                    href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
+                                    data-pat-inject="history: record; scroll: #main"
+                                {% endunless %}>{{ this_persona.first_name }} {{ this_persona.last_name }}</a>
                             <template
                                 id="user-{{ this_persona.last_name | slugify }}">
                                 <ul 
