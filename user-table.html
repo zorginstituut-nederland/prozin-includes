@@ -5,15 +5,20 @@
         <thead>
             <tr>
                 <th>Naam</th>
-                {% if include.mode == "app" %}
+                <!-- {% if include.mode == "app" %}
                     <th>Organisation</th>
+                {% endif %} -->
+                {% unless include.column-permissions == false %}
+                    <th>{%- include patterns/i18n id="label_permission_level" -%}</th>
+                {% endunless %}
+                {% if include.column-products == true %}
+                    <th>{%- include patterns/i18n id="label_products" -%}</th>
                 {% endif %}
-                <th>{%- include patterns/i18n id="label_permission_level" -%}</th>
                 <th>&nbsp;</th>
             </tr>
         </thead>
         <tbody>
-                {% for item in site.data.prozin.personae %}
+            {% for item in site.data.prozin.personae %}
                 {% assign this_persona = item[1] %}
                 {% if this_persona.role == 'Member' or this_persona.role == 'Administrator' or this_persona.role == 'Contributor' %}
                     {% if page.role == 'Regular' and this_persona.role == 'Owner' %}
@@ -29,12 +34,22 @@
                                     class="pat-inject"
                                     href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
                                     data-pat-inject="history: record; scroll: #main"
-                                {% endunless %}>{{ this_persona.first_name }} {{ this_persona.last_name }}  
+                                {% endunless %}>
+                                <img 
+                                    class="
+                                        avatar
+                                        pat-avatar"
+                                    src="/dialogues/users/avatars/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}.jpg" 
+                                    alt="" />
+                                <span class="label">{{ this_persona.first_name }} {{ this_persona.last_name }} </span>
                                 {% if this_persona.state == 'inactive' %}
-                                    <em
-                                        class="
+                                    <span 
+                                        class="markers">
+                                        <em
+                                            class="
                                             status-marker 
                                             inactive">Inactief</em>
+                                    </span>
                                 {% endif %}                 
                             </a>
                             <template
@@ -49,7 +64,7 @@
                                             title="Bewerk gebruikersgegevens">{%- include patterns/i18n id="label_edit" -%}</a>
                                     </li>
                     
-                                    {% if this_persona.last_name == 'Papadopoulus' %}
+                                    {% if this_persona.state == 'inactive' %}
                                         <!-- In case the user is deactivated, print the following markup: -->
                                         <li>
                                             <form
@@ -80,30 +95,59 @@
                                                 class="close-panel pat-modal icon-mail">{% include patterns/i18n id="label_resend_invite" %}</a>
                                         </li>
                                     {% endif %}
-                                    <li>
-                                        <a 
-                                            href="/dialogues/users/remove#document-content" 
-                                            title="Verwijder gebruiker" 
-                                            data-pat-modal="class: small panel" 
-                                            class="close-panel pat-modal icon-3909-kruis">Verwijder {{ this_persona.first_name }} {{ this_persona.last_name }} uit {{ site.name[site.data.config.lang] }} </a>
-                                    </li>
+                                    {% unless include.menu-remove-from-product == false %}
+                                        <li>
+                                            <a 
+                                                href="/dialogues/users/remove#document-content" 
+                                                title="Verwijder gebruiker" 
+                                                data-pat-modal="class: small panel" 
+                                                class="close-panel pat-modal icon-3909-kruis">Verwijder {{ this_persona.first_name }} {{ this_persona.last_name }} uit {{ site.name[site.data.config.lang] }} </a>
+                                        </li>
+                                    {% endunless %}
+                                    {% if include.menu-remove-from-organisation == true %}
+                                        <li>
+                                            <a 
+                                                href="/dialogues/users/remove-from-organisation#document-content" 
+                                                title="Verwijder gebruiker uit deze organisatie" 
+                                                data-pat-modal="class: small panel" 
+                                                class="
+                                                    close-panel 
+                                                    pat-modal 
+                                                    icon-3909-kruis">Verwijder {{ this_persona.first_name }} {{ this_persona.last_name }} uit Zorginstituut Nederland </a>
+                                        </li>
+                                    {% endif %}
                                 </ul>
                             </template>
                         </th>
-                        {% if include.mode == "app" %}
+                        <!-- {% if include.mode == "app" %}
                             <td>{{ this_persona.organisation }}</td>
+                        {% endif %} -->
+                        {% unless include.column-permissions == false %}
+                            <td
+                                class="role">
+                                {{ this_persona.role }}
+                                {% if this_persona.accepted == false %}
+                                    <em
+                                        class="
+                                            status-marker 
+                                            unapproved 
+                                            warning">(Nog niet geaccepteerd)</em>
+                                {% endif %}  
+                            </td>
+                        {% endunless %}
+                        {% if include.column-products == true %}
+                            <td>
+                                <span 
+                                    class="pat-comma-separated">
+                                    <a 
+                                        href="https://www.horizonscangeneesmiddelen.nl" 
+                                        class="segment">Horizonscan geneesmiddelen</a>
+                                    <a 
+                                        href="https://www.istandaarden.nl" 
+                                        class="segment">iStandaarden</a>
+                                </span>
+                            </td>
                         {% endif %}
-                        <td
-                            class="role">
-                            {{ this_persona.role }}
-                            {% if this_persona.accepted == false %}
-                                <em
-                                    class="
-                                        status-marker 
-                                        unapproved 
-                                        warning">(Nog niet geaccepteerd)</em>
-                            {% endif %}  
-                        </td>
                         <td
                             class="functions">
                             <a 

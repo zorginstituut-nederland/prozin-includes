@@ -262,6 +262,19 @@
         pat-well">
     <h2 
         class="well-header">
+        {%- include patterns/i18n id="label_staff" -%}
+    </h2>
+    {% include prozin/user-table.html
+        column-permissions=false
+        column-products=true
+        menu-remove-from-organisation=true
+        menu-remove-from-product=false %}
+</div>
+<div 
+    class="
+        pat-well">
+    <h2 
+        class="well-header">
         {%- include patterns/i18n id="label_management" -%}
     </h2>
     {% for item in site.data.prozin.products %}
