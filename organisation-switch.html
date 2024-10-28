@@ -5,24 +5,44 @@
 <template 
     id="organisation-menu">
     <ul 
-        class="menu pat-navigation">
+        class="
+            menu 
+            pat-navigation">
         <li>
             <a 
-                class="current pat-inject"
-                data-pat-inject="history: record"
-                href="{{ page.url }}">Zorginstituut Nederland</a>
+                class="
+                    close-panel
+                    pat-inject"
+                data-pat-inject="
+                    history: record;
+                    source: #dashboard::element;
+                    target: #dashboard::element;"
+                href="
+                    {{ page.url }}">Zorginstituut Nederland</a>
         </li>
         <li>
             <a 
-                class="pat-inject"
-                data-pat-inject="history: record"
-                href="{{ page.url }}">Oncologie</a>
+                class="
+                    close-panel
+                    pat-inject"
+                data-pat-inject="
+                    history: record;
+                    source: #dashboard::element;
+                    target: #dashboard::element;"
+                href="
+                    {{ page.url }}">Oncologie</a>
         </li>
         <li>
             <a 
-                class="pat-inject"
-                data-pat-inject="history: record"
-                href="{{ page.url }}">Hematologie</a>
+                class="
+                    close-panel
+                    pat-inject"
+                data-pat-inject="
+                    history: record;
+                    source: #dashboard::element;
+                    target: #dashboard::element;"
+                href="
+                    {{ page.url }}">Hematologie</a>
         </li>
     </ul>
 </template>

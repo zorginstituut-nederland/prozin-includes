@@ -367,6 +367,24 @@
                             </li>
                         {% endunless %}
                         <li>
+                            <!-- {%- include patterns/open-modal.html
+                                href="/dialogues/users/impersonate"
+                                class="pat-inject icon-theatre"
+                                label="label_impersonate_imp" -%} -->
+                            <a 
+                                href="
+                                    /dialogues/users/impersonate
+                                "
+                                data-pat-inject="
+                                    history: record"
+                                class="
+                                    pat-inject
+                                    icon-theatre"
+                                href="">
+                                {%- include patterns/i18n id="label_impersonate_imp" -%}
+                            </a>
+                        </li>
+                        <li>
                             <a 
                                 href="/dialogues/login/password-change" 
                                 class="icon-key pat-inject" 
