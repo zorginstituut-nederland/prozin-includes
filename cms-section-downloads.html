@@ -20,8 +20,6 @@
                 pat-modal 
                 icon-3937-plus">{% include patterns/i18n id="label_attachment" %}</a>
     </div> 
-        
-{%- endcomment -%}
 
     {% include patterns/form-field-attachments.html
         data=page.downloads
@@ -29,6 +27,8 @@
         picker="/dialogues/cms/panel-add-document#document-content"
         edit-panel-size="medium"
         %} 
+        
+{%- endcomment -%}
 
 {%- assign this_source = page.attachments -%}
 
