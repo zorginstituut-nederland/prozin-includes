@@ -9,6 +9,8 @@
                 target: #product-space;"
             href="/{{ page.domain | slugify }}">{{ page.domain }}</a>
     </dd>
+    <dt>{% include patterns/i18n id="label_type" %}</dt>
+    <dd>{{ page.specification_type | default: 'Netwerk' }}</dd>
     <dt>{% include patterns/i18n id="label_status" %}</dt>
     <dd>{{ page.status }}</dd>
     <dt>{% include patterns/i18n id="label_release_date" %}</dt>
