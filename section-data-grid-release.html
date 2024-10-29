@@ -2,7 +2,12 @@
     class="pat-grid-list">
     <dt>{% include patterns/i18n id="label_domain" %}</dt>
     <dd>
-        {{ page.domain }}
+        <a 
+            class="pat-inject"
+            data-pat-inject="
+                source: #product-space;
+                target: #product-space;"
+            href="/{{ page.domain | slugify }}">{{ page.domain }}</a>
     </dd>
     <dt>{% include patterns/i18n id="label_status" %}</dt>
     <dd>{{ page.status }}</dd>
