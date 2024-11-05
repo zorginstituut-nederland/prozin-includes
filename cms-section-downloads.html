@@ -32,14 +32,25 @@
 
 {%- assign this_source = page.attachments -%}
 
-{% include patterns/sortable-files.html
-    id="attachments"
-    source=page.attachments
-    data=page.downloads
-    edit-panel="/dialogues/cms/panel-edit-document#document-content"
-    picker="/dialogues/cms/panel-add-document#document-content" %}
+<fieldset
+    class="
+        attachments
+        pat-inject
+        pat-subform
+        pat-autosubmit"
+    data-pat-inject="
+        source: #attachments::element;
+        target:#attachments::element;
+        ">
+    {% include patterns/sortable-files.html
+        id="attachments"
+        source=page.attachments
+        data=page.downloads
+        edit-panel="/dialogues/cms/panel-edit-document#document-content"
+        picker="/dialogues/cms/panel-add-document#document-content" %}
 
-{% include patterns/sortable-files-button-bar.html
-    picker="/dialogues/cms/panel-add-document#document-content"
-    %}
+    {% include patterns/sortable-files-button-bar.html
+        picker="/dialogues/cms/panel-add-document#document-content"
+        %}
+</fieldset>
 
