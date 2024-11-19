@@ -119,10 +119,26 @@
                 {%- include patterns/i18n id="label_tag_imp" -%}
             </button>
             
+            {%- comment -%}
+                <button 
+                    formaction="some-file.csv"
+                    class="
+                        pat-button 
+                        batch-operation"
+                    type="submit">
+                    {%- include patterns/i18n id="patterns.label_download_imp" -%}
+                </button>
+            {%- endcomment -%}
+            
             <button 
-                formaction="some-file.csv"
+                formaction="/dialogues/cms/download-confirm-batch"
+                data-pat-inject="
+                    source: #document-content::element;
+                    target: body::after;
+                "
                 class="
                     pat-button 
+                    pat-inject 
                     batch-operation"
                 type="submit">
                 {%- include patterns/i18n id="patterns.label_download_imp" -%}
