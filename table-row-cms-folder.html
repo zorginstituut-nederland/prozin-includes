@@ -35,8 +35,8 @@
                             <span class="byline">{{ item.extended_indication }}</span>
                         {%- else -%}
                             {{ item.title }}
-                            {% if item.domain or item.standard_type %}
-                                ({{ item.domain }}{% if item.standard_type %}, {{ item.standard_type }}{% endif %})
+                            {% if item.domain or item.status %}
+                                ({{ item.domain }}{% if item.status %}, {{ item.status }}{% endif %})
                             {% endif %}
                         {%- endif -%}
                     </strong>&nbsp;{% include prozin/classification-tags.html %}
