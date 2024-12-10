@@ -1,0 +1,75 @@
+<!-- <prozin-save-cancel-pair> -->
+{% if page.url contains '-state-edit' %}
+        <button  
+            formnovalidate
+            type="submit"
+            formaction="{{ page.url | remove: '-state-edit' }}{{ url_fragment }}" 
+            class="pat-button">{% include patterns/i18n id="patterns.label_cancel_imp" %}</button>
+    {% else %}
+        <button  
+            formnovalidate
+            type="submit"
+            formaction="{{ include.cancel }}{{ url_fragment }}" 
+            class="pat-button">{% include patterns/i18n id="patterns.label_cancel_imp" %}</button>
+    {% endif %}
+
+    <div 
+        class="
+            pat-collapsible 
+            pat-context-menu 
+            save-button 
+            closed 
+            align-right" 
+        data-pat-collapsible="
+            close-trigger: #save-document,
+            .close-menu-trigger" 
+        id="filters-menu">
+        <a 
+            href="#save-message" 
+            id="save-button"
+            tabindex="0"
+            data-pat-forward="
+                selector: #save-message" 
+            class="
+                save 
+                label 
+                menu-trigger 
+                pat-forward 
+                pat-button 
+                default">{{ site.data.prozin.ui.label_save_imp[site.data.config.lang] }}{% if page.layout == 'medicine-saved' %} <time class="last-saved">13:42</time>{% endif %}</a>
+        <p 
+            class="close-menu close-menu-trigger">Sluit</p>
+        <fieldset 
+            class="vertical">
+            <label>
+                <textarea 
+                    id="save-message" 
+                    rows="4" 
+                    class="pat-autofocus" 
+                    placeholder="{{ site.data.prozin.ui.message_log_motivation_for_save[site.data.config.lang] }}"></textarea>
+            </label>
+        </fieldset>
+        <p 
+            class="buttons">
+            <button 
+                tabindex="0"
+                class="pat-button default" 
+                type="submit" 
+                name="save_button"
+                value="save_all"
+                formaction="{{ page.url }}{{ url_fragment }}"
+                id="save-document">{{ site.data.prozin.ui.label_save_imp[site.data.config.lang] }}</button>
+            <button 
+                tabindex="0"
+                class="pat-button" 
+                type="submit" 
+                name="save_button"
+                value="save_all"
+                {% if page.url contains '-state-edit' %}
+                    formaction="{{ page.url | remove: '-state-edit' }}{{ url_fragment }}"
+                {% else %}
+                    formaction="{{ include.cancel }}{{ url_fragment }}"
+                {% endif %}>{{ site.data.prozin.ui.label_save_and_close[site.data.config.lang] }}</button>
+        </p>
+    </div>
+<!-- </prozin-save-cancel-pair> -->
