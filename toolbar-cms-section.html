@@ -197,15 +197,44 @@
                     data-pat-modal="class: medium panel"
                     class="pat-modal pat-button edit">{%- include patterns/i18n id="label_edit_imp" -%}</a>
             {%- endif -%}
-            <button 
-                type="button"
-                data-pat-toggle="
-                    selector: #app-{{ page.application | slugify | default: 'dashboard' }} .app-body;
-                    value: mode-select;
-                "
-                class="icon pat-toggle select">Selecteer</button>
             <a 
-                class="icon new pat-tooltip" 
+                class="
+                    icon 
+                    more
+                    pat-tooltip" 
+                href="#id-{{ page.title | slugify }}" 
+                data-pat-tooltip="source: ajax; position-list: tr">More…</a>
+            <template
+                id="id-{{ page.title | slugify }}">
+                <ul 
+                    class="menu">
+                    <li>
+                        <button 
+                            type="button"
+                            data-pat-toggle="
+                                selector: #app-{{ page.application | slugify | default: 'dashboard' }} .app-body;
+                                value: mode-select;
+                            "
+                            class="
+                                icon-checkboxes-double-checked
+                                pat-toggle 
+                                select">
+                            {%- include patterns/i18n id="patterns.label_select_imp" -%}
+                        </button>
+                    </li>
+                    <li>
+                        {% include patterns/open-modal.html 
+                                        class="icon-right-big close-panel"
+                                        href="/dialogues/cms/panel-move-page"
+                                        label="patterns.label_move_imp" %}
+                    </li>
+                </ul>
+            </template>
+            <a 
+                class="
+                    icon 
+                    new 
+                    pat-tooltip" 
                 data-pat-tooltip="position-list: tr; source: ajax" 
                 href="#new-menu">Nieuw</a>
             <label 

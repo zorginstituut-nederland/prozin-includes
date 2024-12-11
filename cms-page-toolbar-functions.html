@@ -69,6 +69,12 @@
                     {%- include prozin/more-menu-item-co-publication.html -%}
                 {% endif %}
             {% endif %}
+            <li>
+                {% include patterns/open-modal.html 
+                    class="icon-right-big close-panel"
+                    href="/dialogues/cms/panel-move-page"
+                    label="patterns.label_move_imp" %}
+            </li>
             {%- include prozin/more-menu-item-history.html -%}
             {%- include prozin/more-menu-item-compare-versions.html -%}
             {% if page.state == 'Archived' %}
