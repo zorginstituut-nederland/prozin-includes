@@ -203,7 +203,7 @@
                     more
                     pat-tooltip" 
                 href="#id-{{ page.title | slugify }}" 
-                data-pat-tooltip="source: ajax; position-list: tr">More…</a>
+                data-pat-tooltip="source: ajax; position-list: tr">{%- include patterns/i18n id="label_more_ell" -%}</a>
             <template
                 id="id-{{ page.title | slugify }}">
                 <ul 
@@ -225,7 +225,7 @@
                     <li>
                         {% include patterns/open-modal.html 
                                         class="icon-right-big close-panel"
-                                        href="/dialogues/cms/panel-move-page"
+                                        href="/dialogues/cms/panel-move-folder"
                                         label="patterns.label_move_imp" %}
                     </li>
                 </ul>
