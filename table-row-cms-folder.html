@@ -150,6 +150,11 @@
                             {%- include prozin/more-menu-item-co-publication.html -%}
                         {% endif %}
                     {% endif %}
+                    {% if item.layout contains 'landing-cms-folder' %}
+                        {% include prozin/more-menu-item-move-folder.html %}
+                    {% else %}
+                        {% include prozin/more-menu-item-move-page.html %}
+                    {% endif %}
                     {% include prozin/more-menu-item-history.html %}
                     {% include prozin/more-menu-item-compare-versions.html %}
 
