@@ -222,12 +222,14 @@
                             {%- include patterns/i18n id="patterns.label_select_imp" -%}
                         </button>
                     </li>
-                    <li>
-                        {% include patterns/open-modal.html 
-                                        class="icon-right-big close-panel"
-                                        href="/dialogues/cms/panel-move-folder"
-                                        label="patterns.label_move_imp" %}
-                    </li>
+                    {% unless page.parent == 'Beheer' %}
+                        <li>
+                            {% include patterns/open-modal.html 
+                                class="icon-right-big close-panel"
+                                href="/dialogues/cms/panel-move-folder"
+                                label="patterns.label_move_imp" %}
+                        </li>
+                    {% endunless %}
                 </ul>
             </template>
             <a 
