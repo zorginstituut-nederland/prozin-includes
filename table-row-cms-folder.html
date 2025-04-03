@@ -9,7 +9,11 @@
             <a 
                 href="{{ item.url }}" 
                 class="pat-inject" 
-                data-pat-inject="history: record; scroll: #main"
+                data-pat-inject="
+                    source: #app-{{ layout.app_name | slugify }};
+                    target: #app-{{ layout.app_name | slugify }};
+                    history: record; 
+                    scroll: top"
                 title="{{ item.summary }}">
                 <strong 
                     class="link-title">
@@ -26,7 +30,11 @@
                 <a 
                     href="{{ item.url }}" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main" 
+                    data-pat-inject="
+                        source: #app-{{ layout.app_name | slugify }};
+                        target: #app-{{ layout.app_name | slugify }};
+                        history: record; 
+                        scroll: #main" 
                     title="{{ item.summary }}">
                     <strong 
                         class="link-title">
@@ -117,7 +125,12 @@
             class="classification-tags">
             <a 
                 title="{%- include patterns/i18n id='label_dutch' -%}"
-                href="#" 
+                href="{{ item.url }}"
+                data-pat-inject="
+                    source: #app-{{ layout.app_name | slugify}};
+                    target: #app-{{ layout.app_name | slugify}};
+                    history: record; 
+                    scroll: top"
                 class="
                     language
                     pat-inject
@@ -125,11 +138,20 @@
                     classification-tag">NL</a>
             <a 
                 title="{%- include patterns/i18n id='label_english' -%}"
-                href="#" 
+                {% if item.title contains 'a' %}
+                    href="{{ item.url }}"
+                    data-pat-inject="
+                        source: #app-{{ layout.app_name | slugify }};
+                        target: #app-{{ layout.app_name | slugify }};
+                        history: record; 
+                        scroll: top"
+                {% endif %}
                 class="
                     language
-                    pat-inject
-                    {% if item.title contains 'a' %}active{% endif %}
+                    {% if item.title contains 'a' %}
+                        pat-inject 
+                        active
+                    {% endif %}
                     classification-tag">EN</a>
         </span>
     </td>
