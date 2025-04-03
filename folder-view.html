@@ -1,0 +1,107 @@
+<form 
+    action="{{ page.url }}#listing" 
+    class="
+        pat-inject 
+        pat-form">
+    {% include prozin/toolbar-cms-section.html %}
+    <div 
+        id="listing">
+        <table 
+            class="hd pat-checklist">
+            <thead>
+                <tr>
+                    <th>
+                        <label
+                            data-pat-inject="
+                                source: #listing;
+                                target: #listing;
+                                url: {{ page.url }};
+                            "
+                            class="
+                                pat-autosubmit 
+                                pat-inject 
+                                select-all-items">
+                            Select
+                            <input
+                                name="select-all-items"
+                                type="checkbox">
+                        </label>
+                        <a 
+                            href="{{ page.url }}#listing"
+                            class="pat-inject sorting sorting-asc">{%- include patterns/i18n id="label_name" -%}</a>
+                    </th>
+                    {% for item in page.columns %}
+                        <th>
+                            <a
+                                href="{{ page.url }}#listing"
+                                class="pat-inject sorting">{%- include patterns/i18n id=item.i18n -%}</a>
+                        </th>
+                    {% endfor %}
+                    <th>
+                        <a 
+                            href="{{ page.url }}#listing"
+                            class="pat-inject sorting">{%- include patterns/i18n id="label_last_modified" -%}</a>
+                    </th>
+                    <th>
+                        <a 
+                            href="{{ page.url }}#listing"
+                            class="pat-inject sorting">{%- include patterns/i18n id="label_status" -%}</a>
+                    </th>
+                    <th>
+                        <a 
+                            href="{{ page.url }}#listing"
+                            class="pat-inject sorting">{%- include patterns/i18n id="label_language" -%}</a>
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody
+                id="collection-overview-body">    
+                {% for item in page.folders %}
+                    {% include prozin/table-row-cms-folder.html %}
+                {% endfor %}  
+
+                <!-- Listing for dashboard pages: -->
+
+                {% for content_type in page.content_types %}
+                    {% for item in site[page.collection] %}
+                        {% if content_type.name == item.layout or item.parent == page.title %}
+                            {% unless item.url contains '-state-edit' or item.url contains '-preview' %}
+                                {% include prozin/table-row-cms-folder.html %}
+                            {% endunless %}
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+
+                <!-- Listing for within apps: -->
+
+                {% for content_type in layout.content_types %}
+                    {% for item in site.pages %}
+                        {% if item.layout == content_type.layout %}
+                            {% unless item.url contains '-state-edit' or item.url contains '-preview' %}
+                                {% include prozin/table-row-cms-folder.html %}
+                            {% endunless %}
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+
+                {%- if page.infinite_scrolling -%}
+                    <tr
+                        id="collection-overview-load-more">
+                        {%- assign colspan = 5 | plus: page.columns.size -%}
+                        <td
+                            colspan="{{ colspan }}">
+                            <a  
+                                class="pat-inject infinite-scrolling-trigger"
+                                data-pat-inject="
+                                    source: #collection-overview-body; 
+                                    target: #collection-overview-load-more::element;
+                                    trigger: autoload-visible" 
+                                href="{{ page.url }}">{%- include patterns/i18n id="label_load_more_results" -%}</a>
+                        </td>
+                    </tr>
+                {%- endif -%}
+            </tbody>
+        </table>
+    </div>
+</form>

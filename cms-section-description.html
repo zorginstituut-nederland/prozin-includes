@@ -1,0 +1,14 @@
+
+<fieldset 
+    class="horizontal form-panel">
+    <label>
+        {% include patterns/i18n id="label_description" %}
+        <textarea
+            required
+            maxlength="500"
+            rows="6">{{ include.content }}</textarea>
+    </label>
+    {% include prozin/form-field-product-selector.html
+        help="message_help_item_product_selector"
+        %}
+</fieldset>

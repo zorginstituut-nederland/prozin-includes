@@ -1,0 +1,20 @@
+<dl 
+    class="pat-grid-list">
+    <dt>
+        {% include patterns/i18n id="label_products" %}
+    </dt>
+    <dd>
+        <ul 
+            class="link-list">
+            {% for item in site.data.prozin.products %}
+                <li>
+                    <a 
+                        target="_blank"
+                        href="{{ item.url }}">
+                        {{ item.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </dd>
+</dl>

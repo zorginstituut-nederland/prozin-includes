@@ -111,6 +111,28 @@
             </a>
         {% endif %}
     </td>
+    <td
+        class="item-language">
+        <span 
+            class="classification-tags">
+            <a 
+                title="{%- include patterns/i18n id='label_dutch' -%}"
+                href="#" 
+                class="
+                    language
+                    pat-inject
+                    active
+                    classification-tag">NL</a>
+            <a 
+                title="{%- include patterns/i18n id='label_english' -%}"
+                href="#" 
+                class="
+                    language
+                    pat-inject
+                    {% if item.title contains 'a' %}active{% endif %}
+                    classification-tag">EN</a>
+        </span>
+    </td>
     <td 
         class="functions">
         <a 
