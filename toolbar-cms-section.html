@@ -212,7 +212,7 @@
                         <button 
                             type="button"
                             data-pat-toggle="
-                                selector: #app-{{ page.application | slugify | default: 'dashboard' }} .app-body;
+                                selector: #app-{{ layout.app_name | slugify | default: 'dashboard' }} .app-body;
                                 value: mode-select;
                             "
                             class="
@@ -259,71 +259,10 @@
                 <ul 
                     class="menu">
                     {% for item in page.content_types %}
-                        {% if item.name == 'prozin/news-item' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/dialogues/cms/new-news-item">{% include patterns/i18n id="label_new_news_item" %}</a>
-                            </li>
-                        {% elsif item.name == 'prozin/general-article' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/dialogues/cms/new-general-article">{% include patterns/i18n id="label_new_article" %}</a>
-                            </li>
-                        {% elsif item.name == 'prozin/landing-cms-folder' %}
-                            {%- if page.collection == 'development-tools' -%}
-                                <li>
-                                    <a 
-                                        class="close-panel pat-modal" data-pat-modal="class: medium panel"
-                                        href="/beheer/panel-add-folder-development-tools#document-content">{% include patterns/i18n id="label_new_folder" %}</a>
-                                </li>
-                            {% else %}
-                                <li>
-                                    <a 
-                                        class="close-panel pat-modal" data-pat-modal="class: medium panel"
-                                        href="/dialogues/cms/panel-add-folder#document-content">{% include patterns/i18n id="label_new_folder" %}</a>
-                                </li>
-                            {%- endif -%}
-                        {% elsif item.name == 'prozin/landing-smart' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-modal" 
-                                    data-pat-modal="class: medium panel"
-                                    href="/dialogues/cms/new-smart-folder">{% include patterns/i18n id="label_new_smart_folder" %}</a>
-                            </li>
-                        {% elsif item.name == 'quality-registration' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/beheer/new-quality-registration">{% include patterns/i18n id="label_new_quality_registration" %}</a>
-                            </li>
-                        {% elsif item.name == 'prozin/glossary' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/beheer/new-concept">{% include patterns/i18n id="label_new_glossary" %}</a>
-                            </li>
-                        {% elsif item.name == 'tool' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/beheer/new-development-tool">{% include patterns/i18n id="label_new_development_tool" %}</a>
-                            </li>
-                        {% elsif item.name == 'measuring-instrument' %}
-                            <li>
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/beheer/new-measuring-instrument">{% include patterns/i18n id="label_new_measuring_instrument" %}</a>
-                            </li>
-                        {% else %}
-                            <li>
-                                {% capture this_label %}label_new_{{ item.name | remove: 'prozin/' | replace: '-', '_' }}{% endcapture %}
-                                <a 
-                                    class="close-panel pat-inject" 
-                                    href="/beheer/new-{{ item.name | remove: 'prozin/' | slugify }}">{% include patterns/i18n id=this_label %}</a>
-                            </li>
-                        {% endif %}
+                        {% include prozin/toolbar-cms-section-new-menu-item.html %}
+                    {% endfor %}
+                    {% for item in layout.content_types %}
+                        {% include prozin/toolbar-cms-section-new-menu-item.html %}
                     {% endfor %}
                 </ul>
             </template>
