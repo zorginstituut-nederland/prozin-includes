@@ -10,8 +10,8 @@
                 href="{{ item.url }}" 
                 class="pat-inject" 
                 data-pat-inject="
-                    source: #app-{{ layout.app_name | slugify }};
-                    target: #app-{{ layout.app_name | slugify }};
+                    source: #app-{{ layout.app_name | default: Dashboard | slugify }};
+                    target: #app-{{ layout.app_name | default: Dashboard | slugify }};
                     history: record; 
                     scroll: top"
                 title="{{ item.summary }}">
@@ -31,10 +31,10 @@
                     href="{{ item.url }}" 
                     class="pat-inject" 
                     data-pat-inject="
-                        source: #app-{{ layout.app_name | slugify }};
-                        target: #app-{{ layout.app_name | slugify }};
+                        source: #app-{{ layout.app_name | default: 'Dashboard' | slugify }};
+                        target: #app-{{ layout.app_name | default: 'Dashboard' | slugify }};
                         history: record; 
-                        scroll: #main" 
+                        scroll: top" 
                     title="{{ item.summary }}">
                     <strong 
                         class="link-title">
