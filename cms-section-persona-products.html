@@ -1,6 +1,8 @@
 <fieldset 
-    class="horizontal form-panel">
-    <fieldset 
+    class="
+        horizontal 
+        form-panel">
+    <!-- <fieldset 
         class="group pat-checklist">
         <legend>{% include patterns/i18n id="label_account" %}</legend>
         <label>
@@ -9,15 +11,12 @@
                 type="checkbox" 
                 name="zin_account" />
         </label>
-    </fieldset>
+    </fieldset> -->
     {% for item in site.data.prozin.products %}
-        <label
-            data-pat-depends="
-                condition: zin_account; 
-                transition: slide"
-            class="pat-depends">
+        <label>
             {{ item.code }}
             <select>
+                <option value="none">{%- include patterns/i18n id="label_makes_no_use_of_product" -%}</option>
                 {% for item in site.data.prozin.permission-profiles %}
                     <option>{{ item.name }}</option>
                 {% endfor %}
