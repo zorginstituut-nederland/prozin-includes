@@ -28,7 +28,7 @@
                                     {% if item.icon %}icon-{{ item.icon }}{% endif %}" 
                                 data-pat-inject="
                                     history: record; 
-                                    scroll: #main" 
+                                    scroll: top" 
                                 href="{{ item.url }}{{ url_fragment }}">{% include patterns/i18n id=item.name %}</a>
                         </li>
                     {% endfor %}
