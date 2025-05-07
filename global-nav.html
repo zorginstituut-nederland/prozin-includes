@@ -55,7 +55,7 @@
                         class="pat-inject" 
                         data-pat-inject="
                             history: record; 
-                            scroll: #main">{{ site.data.prozin.ui.label_medicines[site.data.config.lang] }}</a>
+                            scroll: top">{{ site.data.prozin.ui.label_medicines[site.data.config.lang] }}</a>
                 {% endif %}
                 {% if page.url == '/geneesmiddelen-alt' %}
                     <a>{{ site.data.prozin.ui.label_medicines[site.data.config.lang] }}</a>
@@ -74,7 +74,7 @@
                             <a 
                                 href="/beheer" 
                                 class="pat-inject" 
-                                data-pat-inject="history: record; scroll: #main">{% include patterns/i18n id="label_management" %}</a>
+                                data-pat-inject="history: record; scroll: top">{% include patterns/i18n id="label_management" %}</a>
                             {% unless 
                                 layout.parent == "Beheer" 
                                     or 
@@ -96,12 +96,12 @@
                             <a 
                                 href="/beheer" 
                                 class="pat-inject"
-                                data-pat-inject="history: record; scroll: #main">{% include patterns/i18n id="label_management" %}</a>
+                                data-pat-inject="history: record; scroll: top">{% include patterns/i18n id="label_management" %}</a>
                         {% endif %}
                         <a 
                             href="{{ layout.parent_url }}"
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">
+                            data-pat-inject="history: record; scroll: top">
                             {{ layout.parent }}
                         </a>
                     {% endif %}
@@ -109,7 +109,7 @@
                         <a 
                             href="/dialogues/cms/general" 
                             class="pat-inject"
-                            data-pat-inject="history: record; scroll: #main">
+                            data-pat-inject="history: record; scroll: top">
                             {%- if layout.parent == 'Beheer' -%}
                                 {%- include patterns/i18n id="label_management" -%}
                             {%- else -%}
@@ -125,14 +125,14 @@
                             class="pat-inject" 
                             data-pat-inject="
                                 history: record; 
-                                scroll: #main">{%- include patterns/i18n id="label_help" -%}</a>
+                                scroll: top">{%- include patterns/i18n id="label_help" -%}</a>
                     {% elsif page.parent == 'Beheer' or layout.parent == 'Beheer' %}
                         <a 
                             href="/beheer" 
                             class="pat-inject" 
                             data-pat-inject="
                                 history: record; 
-                                scroll: #main">
+                                scroll: top">
                             {%- include patterns/i18n id="label_management" -%}
                         </a>
                     {% elsif page.parent == 'Manage' or layout.parent == 'Manage' %}
@@ -141,7 +141,7 @@
                             class="pat-inject" 
                             data-pat-inject="
                                 history: record; 
-                                scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
+                                scroll: top">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% elsif page.title == 'Beheer' %}
                         <a>{%- include patterns/i18n id="label_management" -%}</a>
                     {% elsif page.parent == 'Fabrikanten' or layout.parent == 'Fabrikanten' %}
@@ -150,14 +150,14 @@
                             class="pat-inject" 
                             data-pat-inject="
                                 history: record; 
-                                scroll: #main">{{ site.data.prozin.ui.label_manufacturers[site.data.config.lang] }}</a>
+                                scroll: top">{{ site.data.prozin.ui.label_manufacturers[site.data.config.lang] }}</a>
                     {% else %}
                         <a 
                             href="{% if page.collection == 'editorial' %}/editorial/{% endif %}/{{ page.parent | slugify }}" 
                             class="pat-inject" 
                             data-pat-inject="
                                 history: record; 
-                                scroll: #main">{%- include prozin/breadcrumb-snippet.html -%}</a>
+                                scroll: top">{%- include prozin/breadcrumb-snippet.html -%}</a>
                     {% endif %}
                 {% else %}
                     {% if page.collection %}
@@ -168,12 +168,12 @@
                                     {% if forloop.index0 == 2 %}     
                                         <a
                                             class="pat-inject"
-                                            data-pat-inject="history: record; scroll: #main"
+                                            data-pat-inject="history: record; scroll: top"
                                             href="../">{{ item | replace: '%20', ' ' }}</a>
                                     {% elsif forloop.index0 == 3 %}   
                                         <a
                                             class="pat-inject"
-                                            data-pat-inject="history: record; scroll: #main"
+                                            data-pat-inject="history: record; scroll: top"
                                             href="./">{{ item | replace: '%20', ' ' }}</a>
                                     {% endif %}
                                 {% endunless %}
@@ -184,7 +184,7 @@
                                 class="pat-inject" 
                                 data-pat-inject="
                                     history: record; 
-                                    scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
+                                    scroll: top">{%- include patterns/i18n id="label_management" -%}</a>
                             <a>{%- include patterns/i18n id="label_development_tools" -%}</a>
                         {% else %}
                             {% unless page.scope %}
@@ -197,13 +197,13 @@
                                     <a 
                                         href="/{{ page.collection }}/" 
                                         class="pat-inject" 
-                                        data-pat-inject="history: record; scroll: #main"></a>
+                                        data-pat-inject="history: record; scroll: top"></a>
                                     }
                                     {% else %}
                                     <a 
                                         href="/{{ page.collection }}/" 
                                         class="pat-inject" 
-                                        data-pat-inject="history: record; scroll: #main">{{ page.collection | capitalize | replace: '-', ' ' }}</a>
+                                        data-pat-inject="history: record; scroll: top">{{ page.collection | capitalize | replace: '-', ' ' }}</a>
                                     {% endif %}
                                 {% endunless %}
                             {% endunless %}
@@ -218,19 +218,19 @@
                 {% if page.title == 'Concepten' %}
                     <a href="/beheer" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
+                    data-pat-inject="history: record; scroll: top">{%- include patterns/i18n id="label_management" -%}</a>
                     <a>{{ site.data.prozin.ui.label_drafts[site.data.config.lang] }}</a>
                 {% endif %}
 
                 {% if page.title == 'Volgen' %}
                     <a href="/beheer" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main">{%- include patterns/i18n id="label_management" -%}</a>
+                    data-pat-inject="history: record; scroll: top">{%- include patterns/i18n id="label_management" -%}</a>
                     <a>{{ site.data.prozin.ui.label_follow[site.data.config.lang] }}</a>
                 {% endif %}
 
                 {% if page.parent == 'over' %}
-                    <a href="/over" class="pat-inject" data-pat-inject="history: record; scroll: #main">Over Horizonscan Geneesmiddelen</a>
+                    <a href="/over" class="pat-inject" data-pat-inject="history: record; scroll: top">Over Horizonscan Geneesmiddelen</a>
                 {% endif %}
                 {% if page.title == 'Over Horizonscan Geneesmiddelen' %}
                     <a>Over Horizonscan Geneesmiddelen</a>
@@ -239,16 +239,16 @@
                     {% if page.state == 'draft' or page.state == 'new' or page.url contains 'incoming' %}  
                         <a href="/concepten" 
                         class="pat-inject" 
-                        data-pat-inject="history: record; scroll: #main">Concepten</a>
+                        data-pat-inject="history: record; scroll: top">Concepten</a>
                     {% else %}
                         {% capture this_group %}{{ site.data.prozin.ui[page.domain][site.data.config.lang] | slugify }}{% endcapture %}
                         <!-- <a href="/geneesmiddelen" 
                         class="pat-inject" 
-                        data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui.label_medicines[site.data.config.lang] }}</a> -->
+                        data-pat-inject="history: record; scroll: top">{{ site.data.prozin.ui.label_medicines[site.data.config.lang] }}</a> -->
                         {% if page.domain %}
                         <a href="/{{ this_group }}" 
                             class="pat-inject" 
-                            data-pat-inject="history: record; scroll: #main">{{ site.data.prozin.ui[page.domain][site.data.config.lang] }}</a>
+                            data-pat-inject="history: record; scroll: top">{{ site.data.prozin.ui[page.domain][site.data.config.lang] }}</a>
                         {% endif %}
                     {% endif %}
                 {% endif %}
@@ -361,7 +361,7 @@
                                     class="icon-bookmark pat-inject" 
                                     data-pat-inject="
                                         history: record; 
-                                        scroll: #main">{{ site.data.prozin.ui.label_bookmarks[site.data.config.lang] }}</a>
+                                        scroll: top">{{ site.data.prozin.ui.label_bookmarks[site.data.config.lang] }}</a>
                             </li>
                             <li>
                                 <a 
@@ -369,7 +369,7 @@
                                     class="pat-inject icon-cog" 
                                     data-pat-inject="
                                         history: record; 
-                                        scroll: #main">{{ site.data.prozin.ui.label_preferences[site.data.config.lang] }}</a>
+                                        scroll: top">{{ site.data.prozin.ui.label_preferences[site.data.config.lang] }}</a>
                             </li>
                             <li>
                                 {%- include patterns/open-modal.html
@@ -397,14 +397,14 @@
                                     class="icon-key pat-inject" 
                                     data-pat-inject="
                                         history: record; 
-                                        scroll: #main">{{ site.data.prozin.ui.label_change_password[site.data.config.lang] }}</a>
+                                        scroll: top">{{ site.data.prozin.ui.label_change_password[site.data.config.lang] }}</a>
                             </li>
                             <li>
                                 <form 
                                     class="pat-inject" 
                                     data-pat-inject="
                                         history: record; 
-                                        scroll: #main"
+                                        scroll: top"
                                     action="/dialogues/login/">
                                     <button 
                                         type="submit" 
@@ -417,7 +417,7 @@
                                     class="pat-inject"
                                     data-pat-inject="
                                         history: record; 
-                                        scroll: #main"
+                                        scroll: top"
                                     href="/dialogues/login/">{%- include patterns/i18n id="patterns.label_log_in" -%}</a>
                             </li>
                         {% endunless %}
@@ -437,7 +437,7 @@
                 method="get" 
                 name="quick-search-form" 
                 class="pat-form pat-inject" 
-                data-pat-inject="history: record; scroll: #main">
+                data-pat-inject="history: record; scroll: top">
                     <label 
                         for="global-search-lemma">{{ site.data.ui.label_search_box_placeholder[site.data.config.lang] }}</label>
                     <input 

@@ -34,7 +34,7 @@
                                 {% unless this_persona.state == 'inactive' %}
                                     class="pat-inject"
                                     href="/users/{{ this_persona.first_name | slugify }}-{{ this_persona.last_name | slugify }}"
-                                    data-pat-inject="history: record; scroll: #main"
+                                    data-pat-inject="history: record; scroll: top"
                                 {% endunless %}>
                                 <img 
                                     class="

@@ -67,10 +67,10 @@
 			{% for group in page.medicine_groups %}
 				<span 
 					class="byline-item medicine-groups pat-inject"
-					data-pat-inject="history: record; scroll: #main">
+					data-pat-inject="history: record; scroll: top">
 		            <a 
 						class="pat-inject"
-						data-pat-inject="history: record; scroll: #main"
+						data-pat-inject="history: record; scroll: top"
 		            	href="/medicine-groups/{{ group.name | slugify }}">{{ group.name }}</a>{% if forloop.last == false %},{% endif %}
 	            </span>
 	        {% endfor %}

@@ -33,7 +33,7 @@
                     class="pat-inject {%- if include.icon -%}icon-{{ include.icon }}{%- endif -%}"
                     data-pat-inject="
                         history: record;
-                        scroll: #main"
+                        scroll: top"
                     href="{{ include.link }}">
                     {%- if include.title contains 'label_' -%}
                         {% include patterns/i18n id=include.title %}

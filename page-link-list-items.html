@@ -7,7 +7,7 @@
                 <a 
                     href="{{ item.url }}" 
                     class="{% unless item.type == 'link-external' %}pat-inject{% else %}type-link-external{% endunless %}" 
-                    {% unless item.type == 'link-external' %}data-pat-inject="history: record; scroll: #main"
+                    {% unless item.type == 'link-external' %}data-pat-inject="history: record; scroll: top"
                         {% if item.summary %}title="{{ item.summary }}"{% endif %}
                     {% endunless %} 
                     >

@@ -13,7 +13,7 @@
                 <a 
                     {% include prozin/collection-hrefs %}
                     class="pat-inject"
-                    data-pat-inject="history: record; scroll: #main">{% include patterns/i18n id=this_label %}
+                    data-pat-inject="history: record; scroll: top">{% include patterns/i18n id=this_label %}
                 </a>
             </h3>
             <ul 
@@ -25,7 +25,7 @@
                             <a 
                                 href="{{ item.url }}" 
                                 class="pat-inject" 
-                                data-pat-inject="history: record; scroll: #main">
+                                data-pat-inject="history: record; scroll: top">
                                 {{ item.title }}
                             </a>
                         </li>

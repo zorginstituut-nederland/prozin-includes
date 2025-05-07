@@ -10,7 +10,7 @@
             <a 
                 href="{{ page.url }}" 
                 class="pat-inject" 
-                data-pat-inject="history: record; scroll: #main">Lees meer…</a>
+                data-pat-inject="history: record; scroll: top">Lees meer…</a>
         </p>
     {% endif %}
     <ul 
@@ -22,7 +22,7 @@
                     href="/medicines/{{ item.verwijzing }}" 
                     class="medicine pat-inject" 
                     title="{{ item.summary }}"
-                    data-pat-inject="history: record; scroll: #main">{{ item.name }}</a>
+                    data-pat-inject="history: record; scroll: top">{{ item.name }}</a>
             </li>
             {% endunless %}
         {% endfor %}

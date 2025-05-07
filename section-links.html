@@ -7,7 +7,7 @@
                 <a 
                     href="{{ item.url }}" 
                     class="type-medicine-group pat-inject" 
-                    data-pat-inject="history: record; scroll: #main"
+                    data-pat-inject="history: record; scroll: top"
                     {% if item.summary %}title="{{ item.summary }}"{% endif %}>
                     <h4 
                         class="link-title">
@@ -27,7 +27,7 @@
                 <a 
                     href="{{ item.url }}" 
                     class="type-indication pat-inject" 
-                    data-pat-inject="history: record; scroll: #main"
+                    data-pat-inject="history: record; scroll: top"
                     {% if item.summary %}title="{{ item.summary }}"{% endif %}>
                     <h4 
                         class="link-title">
@@ -47,7 +47,7 @@
             <a 
                 href="/tags/{{ tag | slugify }}" 
                 class="pat-inject" 
-                data-pat-inject="history: record; scroll: #main">
+                data-pat-inject="history: record; scroll: top">
                 <h4 
                     class="link-title">
                     {{ tag }}

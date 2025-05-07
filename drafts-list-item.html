@@ -3,7 +3,7 @@
     <a 
         href="{{ collection.url }}"
         class="pat-inject"
-        data-pat-inject="history: record; scroll: #main">{% include patterns/i18n id=collection.i18n %} 
+        data-pat-inject="history: record; scroll: top">{% include patterns/i18n id=collection.i18n %} 
     </a>
 </h3>
 <ul 
@@ -15,7 +15,7 @@
                 <a 
                     href="{{ item.url }}" 
                     class="pat-inject" 
-                    data-pat-inject="history: record; scroll: #main">
+                    data-pat-inject="history: record; scroll: top">
                     <strong 
                         class="link-title">{{ item.title }}</strong>&nbsp;{%- include prozin/classification-tags.html -%}
                 </a>
