@@ -1,0 +1,8 @@
+{% for item in page.messages %}
+    <p 
+        class="
+            pat-message
+            {{ item.type }}">
+        {%- include patterns/i18n id=item.content -%}
+    </p>
+{% endfor %}
