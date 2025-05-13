@@ -61,6 +61,10 @@
                     {% include prozin/table-row-cms-folder.html %}
                 {% endfor %}  
 
+                {% for item in page.search_results %}
+                    {% include prozin/table-row-cms-folder.html %}
+                {% endfor %}  
+
                 <!-- Listing for dashboard pages: -->
 
                 {% for content_type in page.content_types %}

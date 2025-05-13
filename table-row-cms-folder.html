@@ -18,10 +18,10 @@
                 <strong 
                     class="link-title">
                     {%- if item.extended_indication -%}
-                    <span class="title">{{ item.title }}</span>
-                    <span class="byline">{{ item.extended_indication }}</span>
+                        <span class="title">{{ item.title }}</span>
+                        <span class="byline">{{ item.extended_indication }}</span>
                     {%- else -%}
-                    {{ item.title }}
+                        {{ item.title }}
                     {%- endif -%}
                 </strong>&nbsp;{% include prozin/classification-tags.html %}
             </a>
@@ -38,7 +38,14 @@
                     title="{{ item.summary }}">
                     <strong 
                         class="link-title">
-                        {%- if item.extended_indication -%}
+                        {%- if page.search_results -%}
+                            {% for node in item.nodes %}
+                                <span 
+                                    class="
+                                        node
+                                        {{ node.type }}">{{ node.title }}</span>
+                            {% endfor %}
+                        {%- elsif item.extended_indication -%}
                             <span class="title">{{ item.title }}</span>
                             <span class="byline">{{ item.extended_indication }}</span>
                         {%- else -%}
