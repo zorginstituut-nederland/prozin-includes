@@ -69,15 +69,17 @@
             id="cms-section-toolbar-view-options">
             {%- if page.page_type == 'folder' -%}
                 <a 
-                    data-pat-inject="history: record"
+                    data-pat-inject="
+                        history: record;
+                        source: #app-{{ layout.app_name | default: 'Dashboard' | slugify }};
+                        target: #app-{{ layout.app_name | default: 'Dashboard' | slugify }};"
                     href="{{ page.parent_url | default '/dialogues/cms/general' }}" 
                     title="{{ page.collection | | capitalize | replace: '-', ' ' }}"
-                    class="icon level-up pat-inject">Back</a>
+                    class="
+                        icon 
+                        level-up 
+                        pat-inject">Back</a>
                 {%- include prozin/filter-menu.html -%}
-                <!-- <h2 
-                    class="toolbar-title">
-                    {{ page.title }}
-                </h2> -->
             {%- else -%}
                 {%- include prozin/filter-menu.html -%}
             {%- endif -%}
