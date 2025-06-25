@@ -3,7 +3,11 @@
     class="
         page-type-{{ layout.page_type }}
         {% if page.compare_count %}compare-count-{{ page.compare_count }}{% endif %} 
-        spotlight-off 
+        {% if page.spotlight %}
+            spotlight-on
+        {% else %}
+            spotlight-off
+        {% endif %}  
         {{ layout.content-class }}">
     {% if page.browse-bar or layout.browse-bar %}
         {% include prozin/browse-bar.html %}
