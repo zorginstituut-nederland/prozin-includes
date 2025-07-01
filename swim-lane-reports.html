@@ -13,22 +13,6 @@
                 {{ site.data.ui.[item.intro][site.data.config.lang] }}
             </p>
         {% endif %}
-
-<!--         <ul 
-            class="link-list col-4">
-            {% for report in item.reports %}
-                <li>
-                    <a 
-                        href="{{ report.url }}" 
-                        class="pat-inject" 
-                        title="{{ report.summary }}" 
-                        data-pat-inject="history: record; scroll: top">
-                        {{ report.title }}
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
- -->
         <ul 
             class="task-list">
             {% for report in item.reports %}
@@ -36,7 +20,9 @@
                     <a 
                         href="{{ report.url }}" 
                         data-pat-switch="#browse-bar state-* state-collapsed"
-                        class="pat-inject pat-switch" 
+                        class="
+                            pat-inject 
+                            pat-switch" 
                         title="{{ report.summary }}" 
                         data-pat-inject="
                             source: #browse-bar;
@@ -45,8 +31,8 @@
                             source: #global-nav::element; 
                             target: #global-nav::element 
                               && 
-                            source: #main; 
-                            target: #main; 
+                            source: #content; 
+                            target: #content; 
                             
                             history: record; 
                             scroll: top">
