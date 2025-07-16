@@ -1,8 +1,17 @@
 <div 
 	id="page-head" 
 	class="pat-rich">
-	<h1 {% if include.icon %}class="icon-{{ include.icon }}"{% endif %}>
-		{{ page.title }}
+
+	{% assign page_title_first_letter = page.title | slice: 0, 1 | upcase %}
+	{% assign title_length = page.title | size %}
+	{% assign rest_length = title_length | minus: 1 %}
+	{% assign page_title_rest = page.title | slice: 1, rest_length %}
+
+	<h1 
+		{% if include.icon %}
+		  class="icon-{{ include.icon }}"
+		{% endif %}>
+		{{ page_title_first_letter }}{{ page_title_rest }}
 	</h1>	
 	{% if include.byline %}
 		<p 
@@ -63,6 +72,9 @@
 			{% elsif page.layout == 'prozin/periodical' %}
 				<span 
 					class="byline-item">{% include patterns/i18n id="label_periodical" %}</span>
+			{% elsif page.layout == 'indication' %}
+				<span 
+					class="byline-item">{% include patterns/i18n id="label_indication" %}</span>
 			{% endif %}
 			{% for group in page.medicine_groups %}
 				<span 
