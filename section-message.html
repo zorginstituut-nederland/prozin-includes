@@ -1,8 +1,8 @@
-{% for item in page.messages %}
-    <p 
-        class="
-            pat-message
-            {{ item.type }}">
-        {%- include patterns/i18n id=item.content -%}
+<div
+    class="
+        pat-well
+        {{ include.message_type }}">
+    <p>
+        {{ include.content | default: "No content." }}
     </p>
-{% endfor %}
+</div>

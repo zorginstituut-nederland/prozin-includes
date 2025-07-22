@@ -26,29 +26,31 @@
         type-{{ include.type }} 
         {% if include.collapsible %}pat-collapsible borderless {% if include.collapsible_state == 'open' %}open{% else %}closed{% endif %}{% endif %}">
     {% if include.title %}
-        <h2
-            class="page-module-title {% unless include.link -%}{%- if include.icon -%}icon-{{ include.icon }}{%- endif -%}{%- endunless -%}">
-            {%- if include.link -%}
-                <a 
-                    class="pat-inject {%- if include.icon -%}icon-{{ include.icon }}{%- endif -%}"
-                    data-pat-inject="
-                        history: record;
-                        scroll: top"
-                    href="{{ include.link }}">
+        {%- unless include.show_title == false -%}
+            <h2
+                class="page-module-title {% unless include.link -%}{%- if include.icon -%}icon-{{ include.icon }}{%- endif -%}{%- endunless -%}">
+                {%- if include.link -%}
+                    <a 
+                        class="pat-inject {%- if include.icon -%}icon-{{ include.icon }}{%- endif -%}"
+                        data-pat-inject="
+                            history: record;
+                            scroll: top"
+                        href="{{ include.link }}">
+                        {%- if include.title contains 'label_' -%}
+                            {% include patterns/i18n id=include.title %}
+                        {%- else -%}
+                            {{ this_title }}
+                        {%- endif -%}
+                    </a>
+                {%- else -%}
                     {%- if include.title contains 'label_' -%}
                         {% include patterns/i18n id=include.title %}
                     {%- else -%}
                         {{ this_title }}
                     {%- endif -%}
-                </a>
-            {%- else -%}
-                {%- if include.title contains 'label_' -%}
-                    {% include patterns/i18n id=include.title %}
-                {%- else -%}
-                    {{ this_title }}
                 {%- endif -%}
-            {%- endif -%}
-        </h2>
+            </h2>
+        {%- endunless -%}
     {% endif %}
     {% assign section_type = include.type %}
     {% include prozin/section-{{section_type}}.html 
@@ -58,6 +60,7 @@
         transcript_link=include.transcript_link
         involved_parties=include.involved_parties
         poster=include.poster
+        message_type=include.message_type
         caption=include.caption
         image=include.image
         height=include.height
