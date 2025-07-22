@@ -1,9 +1,28 @@
 <fieldset 
     class="
+        form-panel
         horizontal">
-    {%- include patterns/formfield-select
-        label="label_type" -%}
-    {%- include patterns/formfield-textarea
+    <label>
+        {% include patterns/i18n id="label_type" %}
+        <select>
+            <option value="neutral">
+                {%- include patterns/i18n id="label_neutral" -%}
+            </option>
+            <option value="info">
+                {%- include patterns/i18n id="label_information" -%}
+            </option>
+            <option value="notice">
+                {%- include patterns/i18n id="label_notice" -%}
+            </option>
+            <option value="warning">
+                {%- include patterns/i18n id="label_warning" -%}
+            </option>
+        </select>
+        {% include patterns/form-help.html
+            content="message_help_message_type" %}
+    </label>
+    {%- include patterns/form-field-textarea.html
         maxlength="350"
+        value=include.content
         label="label_message_contents" -%}
 </fieldset>
