@@ -1,7 +1,7 @@
 {% for section in page.sections %}
 	<div 
 		class="page-module type-body-text-segment pat-rich"
-		id="section-{{ section.name | slugify }}">	
+		id="section-{{ section.name | default: 'untitled-section' | slugify }}">	
 		<h2 
 			class="page-module-title">
 			{{ section.name }}

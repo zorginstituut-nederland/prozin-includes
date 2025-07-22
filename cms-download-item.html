@@ -4,7 +4,7 @@
         class="file-download">
         <h3 
             class="title">
-            {{ download.title }}
+            {{ download.title | default: 'Belangrijke content verstopt in een PDF.pdf' }}
         </h3>
         <p 
             class="meta">
@@ -46,7 +46,7 @@
             Delete
             <input 
                 type="checkbox" 
-                name="{{ download.title | slugify }}">
+                name="{{ download.title | default: 'Belangrijke content verstopt in een PDF.pdf' | slugify }}">
         </label>
     </fieldset>
 </li>

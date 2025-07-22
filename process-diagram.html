@@ -12,7 +12,7 @@
                 <li 
                     class="step">
                     <a 
-                        href="#{{ item.name | slugify }}"
+                        href="#{{ item.name | default: 'untitled-step' | slugify }}"
                         class="icon-{{ item.icon }} {% if item.current %}current{% endif %}">
                         <span 
                             class="step-title">{{ site.data.prozin.ui[item.name][site.lang] }}</span>
@@ -28,7 +28,7 @@
             {% assign count = count | plus: 1 %}
             <div 
                 class="explanation" 
-                id="{{ item.name | slugify }}">
+                id="{{ item.name | default: 'untitled-step' | slugify }}">
                 <h2 
                     class="step-title">
                     {{ site.data.prozin.ui.label_step[site.lang] }} {{ count }}: {{ site.data.prozin.ui[item.name][site.lang] }}

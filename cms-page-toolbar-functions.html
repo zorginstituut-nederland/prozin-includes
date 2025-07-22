@@ -25,10 +25,10 @@
             icon 
             more
             pat-tooltip" 
-        href="#id-{{ page.title | slugify }}" 
+        href="#id-{{ page.title | default: 'No title' | slugify }}" 
         data-pat-tooltip="source: ajax; position-list: tr">More…</a>
     <template
-        id="id-{{ page.title | slugify }}">
+        id="id-{{ page.title | default: 'No title' | slugify }}">
         <ul 
             class="menu">
             <li>

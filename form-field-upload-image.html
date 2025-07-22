@@ -1,4 +1,4 @@
-{%- capture this_id -%}{{ include.label | slugify }}{%- endcapture -%}
+{%- capture this_id -%}{{ include.label | default: 'No title' | slugify }}{%- endcapture -%}
 
 <fieldset
     id="{{ this_id }}"

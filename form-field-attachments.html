@@ -4,7 +4,7 @@
         <legend>{{ include.label }}</legend>
     {% endif %}
     <ol 
-        id="downloads-{{ include.title | slugify }}" 
+        id="downloads-{{ include.title | default: 'No title' | slugify }}" 
         class="
             pat-sortable 
             pat-sortable-blocks">
